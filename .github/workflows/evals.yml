@@ -14,7 +14,7 @@ on:
         default: openai/gpt-oss-120b
       tag:
         description: Name for this version of the agent, such as v1
-        default: v2
+        default: v3
 permissions:
   contents: write
 concurrency: evals

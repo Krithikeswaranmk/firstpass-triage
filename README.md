@@ -8,7 +8,7 @@ Firstpass reads each new GitHub issue before a maintainer does. It finds the old
 
 1. **Cleans the issue.** Templates, system tables and extension lists make unrelated issues look alike, so they are removed. Errors, stack frames and screenshots are kept separately. Text in screenshots is read locally with OCR.
 2. **Searches the repository's history.** Keyword search and vector search are combined, then discounted by age.
-3. **Reads the best 12 matches.** One model call answers two questions about each match, whether it is the same part of the product and whether it fails the same way, and says whether the report has enough to act on.
+3. **Reads the best eight matches.** One model call judges each match as the same bug, related or different, and says whether the report has enough to act on.
 4. **Decides in code.** Fixed rules turn those judgements into duplicate, needs information, ready, not a bug, or unsure. Each decision names its reason.
 5. **Drafts the reply.** The wording is fixed. If the original was closed, the draft asks whether the bug has come back instead of calling it a duplicate.
 
@@ -18,7 +18,7 @@ The context store is one SQLite file per repository. It re-embeds only issues wh
 
 ### Search
 
-113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. The last two columns say how often the original reaches the model: version 1 read the top 8 matches, version 2 reads the top 12. Ranges are 95% bootstrap intervals.
+113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. "In top 8" is how often the original reaches the model, which reads the top 8. "In top 12" is what a longer list would give. Ranges are 95% bootstrap intervals.
 
 | Search | MRR | nDCG@10 | In top 8 | In top 12 |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ The context store is one SQLite file per repository. It re-embeds only issues wh
 | Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 56% | 63% |
 | Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **74%** | **78%** |
 
-The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 22% of held-out cases the original still misses the top 12, and the model cannot recover those.
+The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 27% of held-out cases the original still misses the top 8, and the model cannot recover those.
 
 All runs, including the unreviewed labels, are in [reports/](reports). How the labels were checked is in [reports/label_audit.md](reports/label_audit.md).
 
@@ -40,7 +40,16 @@ Without a language model, naming the top search result when it is similar enough
 
 On the 47 tuning cases, the first version (Groq, `openai/gpt-oss-120b`) found 16 of 22 duplicates, and 18 of the 24 it named were right. Four of those 18 are pairs the dataset does not link; an AI coding agent accepted them after reading both issues in full. Counting only the dataset's links, it is 14 of 22 and 14 of 24. Search alone finds 8 of 22 on the same cases, with or without the four extra pairs. The agent caught only 2 of 7 reports with missing details. The model costs about $0.0008 per issue at list price and answers in about a second.
 
-These are tuning scores, so they flatter the agent. Version 2 addresses the mistakes and is being tested on the same cases. The 93 held-out cases have not been run yet. What the mistakes looked like and what changed is in [reports/experiments.md](reports/experiments.md).
+These are tuning scores, so they flatter the agent. A second version meant to fix the mistakes made things worse, so version 1 is what ships:
+
+| 47 tuning cases | Version 1 (shipped) | Version 2 (rejected) |
+|---|---|---|
+| Duplicates found | 16 of 22 | 15 of 22 |
+| Named duplicates that are right | 18 of 24 | 18 of 38 |
+| Reports with missing details caught | 2 of 7 | 2 of 7 |
+| Whole decision right | 31 of 47 | 25 of 47 |
+
+The 93 held-out cases have not been run yet. What the mistakes looked like and why version 2 failed is in [reports/experiments.md](reports/experiments.md).
 
 ## Design choices
 

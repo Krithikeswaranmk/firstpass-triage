@@ -20,7 +20,7 @@ def seen(**kw):
 
 
 def match(i=7, verdict="same"):
-    return {"id": i, "reason": "blank terminal after update", "same_place": verdict != "different", "same_failure": verdict == "same"}
+    return {"id": i, "reason": "blank terminal after update", "verdict": verdict}
 
 
 def test_duplicate_needs_a_real_candidate():
@@ -195,9 +195,3 @@ def test_issue_links(url, ok):
 def test_images_only_from_github():
     assert allowed("https://user-images.githubusercontent.com/1/a.png")
     assert not allowed("http://169.254.169.254/latest") and not allowed("https://github.com.evil.io/a.png")
-
-
-def test_same_failure_in_another_place_is_not_a_duplicate():
-    m = {"id": 7, "reason": "both scroll badly, different views", "same_place": False, "same_failure": True}
-    t = decide(ISSUE, seen(matches=[m]), [OLD])
-    assert t.decision == "ready" and t.matches[0]["verdict"] == "related"

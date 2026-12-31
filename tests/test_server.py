@@ -53,7 +53,7 @@ def test_example_answers_without_github_and_is_kept(web, monkeypatch, tmp_path):
     monkeypatch.setattr(server, "LLM", lambda db: Real([Provider("groq", "m", "K", "https://x.test")], db, httpx.MockTransport(reply)))
     url = web.get("/api/examples").json()[0]["url"]
     first = web.post("/api/triage", json={"url": url})
-    assert first.status_code == 200 and first.json()["searched"] > 100 and len(first.json()["older"]) == 12
+    assert first.status_code == 200 and first.json()["searched"] > 100 and len(first.json()["older"]) == 8
     assert web.post("/api/triage", json={"url": url}).json() == first.json() and len(calls) == 1
 
 

@@ -18,9 +18,9 @@
     0.864
    ],
    "named": 38,
-   "named_right": 17,
+   "named_right": 18,
    "named_right_in_dataset": 14,
-   "precision": 0.447
+   "precision": 0.474
   },
   "needs_info": {
    "precision": 1.0,
@@ -30,8 +30,8 @@
    "fp": 0,
    "fn": 5
   },
-  "other_decisions_right": "7/23",
-  "all_right": "24/47",
+  "other_decisions_right": "7/22",
+  "all_right": "25/47",
   "per_issue": {
    "tokens_in": 1740,
    "tokens_out": 411,
