@@ -1,0 +1,2660 @@
+{
+ "split": "dev",
+ "model": "openai/gpt-oss-120b",
+ "tag": "v2",
+ "candidates": 12,
+ "cases_total": 47,
+ "cases_run": 47,
+ "stopped": null,
+ "scores": {
+  "errors": 0,
+  "duplicate": {
+   "cases": 22,
+   "original_in_candidates": 21,
+   "found": 15,
+   "recall": 0.682,
+   "recall_ci95": [
+    0.5,
+    0.864
+   ],
+   "named": 38,
+   "named_right": 17,
+   "named_right_in_dataset": 14,
+   "precision": 0.447
+  },
+  "needs_info": {
+   "precision": 1.0,
+   "recall": 0.286,
+   "f1": 0.444,
+   "tp": 2,
+   "fp": 0,
+   "fn": 5
+  },
+  "other_decisions_right": "7/23",
+  "all_right": "24/47",
+  "per_issue": {
+   "tokens_in": 1740,
+   "tokens_out": 411,
+   "usd_at_list_price": 0.00087,
+   "seconds_p50": 0.79,
+   "seconds_p95": 1.14
+  }
+ },
+ "rows": [
+  {
+   "id": 131747,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    125686
+   ],
+   "unclear": [],
+   "hide_refs": [
+    125686
+   ],
+   "title": "iPad: Unable to touch status bar",
+   "decision": "duplicate",
+   "duplicate_of": 125686,
+   "why": "Same failure as #125686: status bar item tap does not work on iPad",
+   "matches": [
+    {
+     "id": 125686,
+     "reason": "status bar item tap does not work on iPad",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    125686,
+    120937,
+    122048,
+    125470,
+    121192,
+    121201,
+    122701,
+    108830,
+    127772,
+    126212,
+    120939,
+    121195
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1577,
+    "tokens_out": 213,
+    "seconds": 0.55,
+    "cached": false
+   }
+  },
+  {
+   "id": 131674,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    130110
+   ],
+   "unclear": [],
+   "hide_refs": [
+    130110
+   ],
+   "title": "Incorrect terminal contents if switching between code and multiple terminal tabs",
+   "decision": "duplicate",
+   "duplicate_of": 130110,
+   "why": "Same failure as #130110: terminal editor tab displays content from another terminal tab",
+   "matches": [
+    {
+     "id": 130110,
+     "reason": "terminal editor tab displays content from another terminal tab",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    130110,
+    131190,
+    131608,
+    128299,
+    126818,
+    127901,
+    122039,
+    127634,
+    122051,
+    127357,
+    121282,
+    122402
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1793,
+    "tokens_out": 278,
+    "seconds": 0.68,
+    "cached": false
+   }
+  },
+  {
+   "id": 147406,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    124578
+   ],
+   "unclear": [],
+   "hide_refs": [
+    124578
+   ],
+   "title": "Long output from remote machine freezes VSCode",
+   "decision": "duplicate",
+   "duplicate_of": 140116,
+   "why": "Same failure as #140116: Remote SSH output large data causes VSCode unresponsive",
+   "matches": [
+    {
+     "id": 140116,
+     "reason": "Remote SSH output large data causes VSCode unresponsive",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 117682,
+     "reason": "Integrated terminal long lines wrap freezes VSCode",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119178,
+     "reason": "Too much terminal output makes VSCode freeze",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 124578,
+     "reason": "Remote SSH terminal output large random data freezes window",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 110070,
+     "reason": "Integrated terminal printing long string hangs whole window",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    140116,
+    143994,
+    117682,
+    140504,
+    133170,
+    138784,
+    119178,
+    146584,
+    124578,
+    146369,
+    110070,
+    119073
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1827,
+    "tokens_out": 513,
+    "seconds": 0.97,
+    "cached": false
+   }
+  },
+  {
+   "id": 127067,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    127012
+   ],
+   "unclear": [],
+   "hide_refs": [
+    127012
+   ],
+   "title": "Extensions never be activated after granting workspace trust",
+   "decision": "duplicate",
+   "duplicate_of": 125526,
+   "why": "Same failure as #125526: Extensions stay usable after trust change until reload",
+   "matches": [
+    {
+     "id": 127012,
+     "reason": "Extensions not activating in Insiders after trust prompt",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 124831,
+     "reason": "Disabled extensions not re\u2011enabled after trusting folder",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 125526,
+     "reason": "Extensions stay usable after trust change until reload",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    127055,
+    125430,
+    124050,
+    125526,
+    127012,
+    124182,
+    126614,
+    124831,
+    122307,
+    124824,
+    120500,
+    122330
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1681,
+    "tokens_out": 347,
+    "seconds": 0.68,
+    "cached": false
+   }
+  },
+  {
+   "id": 107204,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    101639
+   ],
+   "unclear": [],
+   "hide_refs": [
+    101639
+   ],
+   "title": "Custom hover sometimes hides unexpectedly",
+   "decision": "ready",
+   "duplicate_of": null,
+   "why": "Says what goes wrong and how to see it.",
+   "matches": [
+    {
+     "id": 106010,
+     "reason": "References view hover mispositioned, not gap disappearance",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 106096,
+     "reason": "Custom hover lingers after view change, different symptom",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 101639,
+     "reason": "Issue hover disappears due to gap, similar disappearance",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    106010,
+    106096,
+    106007,
+    101639,
+    106016,
+    99761,
+    97328,
+    88720,
+    99906,
+    104508,
+    106268,
+    95328
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1457,
+    "tokens_out": 692,
+    "seconds": 1.14,
+    "cached": false
+   }
+  },
+  {
+   "id": 175076,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    157015
+   ],
+   "unclear": [],
+   "hide_refs": [
+    157015
+   ],
+   "title": "[Loc] \"References: Focus On <text from extension> View\" option localization error on other languages",
+   "decision": "duplicate",
+   "duplicate_of": 142168,
+   "why": "Same failure as #142168: References view localization missing, same view, same wrong text",
+   "matches": [
+    {
+     "id": 142168,
+     "reason": "References view localization missing, same view, same wrong text",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 157015,
+     "reason": "Focus on view commands improperly localized, same command type",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 156920,
+     "reason": "View command localization wrong, similar view command issue",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    168583,
+    142168,
+    157015,
+    160261,
+    174569,
+    156920,
+    160783,
+    158576,
+    147284,
+    163181,
+    115289,
+    147944
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1764,
+    "tokens_out": 438,
+    "seconds": 0.84,
+    "cached": false
+   }
+  },
+  {
+   "id": 145820,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    145349
+   ],
+   "unclear": [],
+   "hide_refs": [
+    145349
+   ],
+   "title": "Overlap of decorations when scrollback is large",
+   "decision": "duplicate",
+   "duplicate_of": 145231,
+   "why": "Same failure as #145231: Scrollbar obscures decorations, same scrollbar control",
+   "matches": [
+    {
+     "id": 145572,
+     "reason": "UI overlap in settings box vs scrollback decorations differ control",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 145231,
+     "reason": "Scrollbar obscures decorations, same scrollbar control",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 145349,
+     "reason": "Decoration overlap caused by transparency, same decoration area",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    145572,
+    145231,
+    145816,
+    145742,
+    145789,
+    145811,
+    145213,
+    143012,
+    143778,
+    143932,
+    145349,
+    145215
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1285,
+    "tokens_out": 652,
+    "seconds": 1.25,
+    "cached": false
+   }
+  },
+  {
+   "id": 119703,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    119515,
+    119605
+   ],
+   "unclear": [],
+   "hide_refs": [
+    119515,
+    119605
+   ],
+   "title": "Weird selection behavior with consecutive Notebook cells",
+   "decision": "duplicate",
+   "duplicate_of": 119515,
+   "why": "Same failure as #119515: Markdown cell multi\u2011select clears selection",
+   "matches": [
+    {
+     "id": 119515,
+     "reason": "Markdown cell multi\u2011select clears selection",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119605,
+     "reason": "Shift\u2011click on markdown cells fails to select",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119500,
+     "reason": "Multi\u2011select triggers text selection in markdown",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119594,
+     "reason": "Gap appears between selected cells",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119264,
+     "reason": "Background color issue on selected markdown cells",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 119657,
+     "reason": "Drag\u2011and\u2011drop of markdown cells broken",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    119657,
+    119515,
+    119264,
+    117488,
+    117792,
+    119594,
+    119500,
+    119605,
+    117423,
+    117489,
+    117487,
+    115432
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1561,
+    "tokens_out": 588,
+    "seconds": 1.14,
+    "cached": false
+   }
+  },
+  {
+   "id": 195498,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    191447,
+    192306
+   ],
+   "unclear": [],
+   "hide_refs": [
+    191447,
+    192306
+   ],
+   "title": "Merge editor jumping around when I type",
+   "decision": "duplicate",
+   "duplicate_of": 192306,
+   "why": "Same failure as #192306: Merge editor cursor jumps to end while typing",
+   "matches": [
+    {
+     "id": 192306,
+     "reason": "Merge editor cursor jumps to end while typing",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 179523,
+     "reason": "Merge editor jumps to EOF after accepting next conflict",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 172946,
+     "reason": "Merge editor screen jumps while editing after conflict",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    192306,
+    179523,
+    181588,
+    172946,
+    179163,
+    182861,
+    151141,
+    194377,
+    162190,
+    171730,
+    179809,
+    184567
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1617,
+    "tokens_out": 322,
+    "seconds": 0.74,
+    "cached": false
+   }
+  },
+  {
+   "id": 185937,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    185653
+   ],
+   "unclear": [],
+   "hide_refs": [
+    185653
+   ],
+   "title": "Diff editor show wrong diff decorations in the gutter (right)",
+   "decision": "duplicate",
+   "duplicate_of": 166637,
+   "why": "Same failure as #166637: Diff gutter widget moves incorrectly in side\u2011by\u2011side view",
+   "matches": [
+    {
+     "id": 166637,
+     "reason": "Diff gutter widget moves incorrectly in side\u2011by\u2011side view",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 174950,
+     "reason": "Quick diff peek renders at wrong location in gutter",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 146574,
+     "reason": "New SCM gutter decorations ignore width setting",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 161918,
+     "reason": "Notebook diff decorations render white lines incorrectly",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 156264,
+     "reason": "Quick Diff gutter decoration hidden by other gutter icons",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    185737,
+    166637,
+    174950,
+    146574,
+    156523,
+    161918,
+    180439,
+    184910,
+    156264,
+    175259,
+    180834,
+    182198
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1577,
+    "tokens_out": 589,
+    "seconds": 1.04,
+    "cached": false
+   }
+  },
+  {
+   "id": 213844,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    206256
+   ],
+   "unclear": [],
+   "hide_refs": [
+    206256
+   ],
+   "title": "VS Code does not delete old extension versions even after restart",
+   "decision": "duplicate",
+   "duplicate_of": 118317,
+   "why": "Same failure as #118317: extensions folder old versions not auto\u2011deleted",
+   "matches": [
+    {
+     "id": 118317,
+     "reason": "extensions folder old versions not auto\u2011deleted",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 206256,
+     "reason": "old extensions remain, requiring manual cleanup",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    213837,
+    213297,
+    210670,
+    153797,
+    189877,
+    212508,
+    118317,
+    173684,
+    210411,
+    174401,
+    206256,
+    197444
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1802,
+    "tokens_out": 312,
+    "seconds": 0.72,
+    "cached": false
+   }
+  },
+  {
+   "id": 154147,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    153171
+   ],
+   "unclear": [],
+   "hide_refs": [
+    153171
+   ],
+   "title": "Built-in git extension can be disabled but not re-enabled",
+   "decision": "duplicate",
+   "duplicate_of": 153171,
+   "why": "Same failure as #153171: Extension enablement error for Jupyter similar message",
+   "matches": [
+    {
+     "id": 153171,
+     "reason": "Extension enablement error for Jupyter similar message",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 72764,
+     "reason": "Disable globally then cannot enable in one step",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    153171,
+    139803,
+    144518,
+    151457,
+    137002,
+    148431,
+    151692,
+    100183,
+    122337,
+    107290,
+    72764,
+    139124
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1900,
+    "tokens_out": 292,
+    "seconds": 0.61,
+    "cached": false
+   }
+  },
+  {
+   "id": 197776,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    197432,
+    197588
+   ],
+   "unclear": [],
+   "hide_refs": [
+    197432,
+    197588
+   ],
+   "title": "Problem whit RGBA color selector.",
+   "decision": "duplicate",
+   "duplicate_of": 197432,
+   "why": "Same failure as #197432: Color selector UI closes after choosing a color.",
+   "matches": [
+    {
+     "id": 197432,
+     "reason": "Color selector UI closes after choosing a color.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 197376,
+     "reason": "Color picker closes prematurely, preventing proper selection.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 197277,
+     "reason": "Any click in the color picker closes the menu.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 197588,
+     "reason": "Color picker disappears before color can be chosen.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 197677,
+     "reason": "Palette closes on click when switching color formats.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    197432,
+    197376,
+    197277,
+    197588,
+    197677,
+    197172,
+    176959,
+    187717,
+    195407,
+    180917,
+    186334,
+    165626
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1610,
+    "tokens_out": 391,
+    "seconds": 1.05,
+    "cached": false
+   }
+  },
+  {
+   "id": 120268,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    120004
+   ],
+   "unclear": [],
+   "hide_refs": [
+    120004
+   ],
+   "title": "Integrated Terminal looking funny",
+   "decision": "duplicate",
+   "duplicate_of": 120004,
+   "why": "Same failure as #120004: Integrated terminal letter spacing messed up after update",
+   "matches": [
+    {
+     "id": 120004,
+     "reason": "Integrated terminal letter spacing messed up after update",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 120129,
+     "reason": "Vertical lines and misaligned text in integrated terminal",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 110378,
+     "reason": "Unreadable, broken shapes and lines in integrated terminal",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 118183,
+     "reason": "Terminal goes black randomly after update",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    118183,
+    120004,
+    120129,
+    110378,
+    117282,
+    119058,
+    118154,
+    110672,
+    117346,
+    119797,
+    118194,
+    117284
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1571,
+    "tokens_out": 583,
+    "seconds": 1.04,
+    "cached": false
+   }
+  },
+  {
+   "id": 140553,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    139151
+   ],
+   "unclear": [],
+   "hide_refs": [
+    139151
+   ],
+   "title": "Change Language prompts on new windows",
+   "decision": "duplicate",
+   "duplicate_of": 139151,
+   "why": "Same failure as #139151: Language prompt appears on new workspace, repeated prompts",
+   "matches": [
+    {
+     "id": 139151,
+     "reason": "Language prompt appears on new workspace, repeated prompts",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 132139,
+     "reason": "Language pack recommendation shows on each start, same prompt issue",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 50119,
+     "reason": "Prompt to change language after update, repeats on new windows",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    139151,
+    132139,
+    125395,
+    133117,
+    118514,
+    125858,
+    132173,
+    115112,
+    50119,
+    136892,
+    135416,
+    50738
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1650,
+    "tokens_out": 384,
+    "seconds": 0.79,
+    "cached": false
+   }
+  },
+  {
+   "id": 133459,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    128660
+   ],
+   "unclear": [],
+   "hide_refs": [
+    128660
+   ],
+   "title": "Work directory is ignored when opening a new terminal with different profile in multiple folder workspace",
+   "decision": "duplicate",
+   "duplicate_of": 128660,
+   "why": "Same failure as #128660: Multi\u2011root workspace profile ignores selected working directory",
+   "matches": [
+    {
+     "id": 128660,
+     "reason": "Multi\u2011root workspace profile ignores selected working directory",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    128660,
+    131674,
+    131112,
+    126015,
+    127811,
+    117079,
+    96777,
+    103549,
+    123104,
+    116135,
+    122104,
+    123133
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1923,
+    "tokens_out": 218,
+    "seconds": 0.62,
+    "cached": false
+   }
+  },
+  {
+   "id": 210402,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    210231
+   ],
+   "unclear": [],
+   "hide_refs": [
+    210231
+   ],
+   "title": "Button font issue",
+   "decision": "duplicate",
+   "duplicate_of": 210231,
+   "why": "Same failure as #210231: Button font differs from usual; same button, same font issue",
+   "matches": [
+    {
+     "id": 210231,
+     "reason": "Button font differs from usual; same button, same font issue",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 178027,
+     "reason": "Action button font size unusually large; same control, same font problem",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 180998,
+     "reason": "Action button styling inconsistent; same button area, same font mismatch",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    210231,
+    178027,
+    208585,
+    180998,
+    198228,
+    207875,
+    199765,
+    169330,
+    201527,
+    203038,
+    204212,
+    164555
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1310,
+    "tokens_out": 598,
+    "seconds": 1.06,
+    "cached": false
+   }
+  },
+  {
+   "id": 197202,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    195773
+   ],
+   "unclear": [],
+   "hide_refs": [
+    195773
+   ],
+   "title": "Generate Commit Message hides characters behind it",
+   "decision": "ready",
+   "duplicate_of": null,
+   "why": "Says what goes wrong and how to see it.",
+   "matches": [
+    {
+     "id": 145730,
+     "reason": "Commit textbox loses input when scrolled out of view",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 181370,
+     "reason": "Commit textbox resizing hides text after scrolling",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    195781,
+    166454,
+    195773,
+    152702,
+    145730,
+    190657,
+    154628,
+    146747,
+    135143,
+    178460,
+    74617,
+    181370
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1651,
+    "tokens_out": 352,
+    "seconds": 0.73,
+    "cached": false
+   }
+  },
+  {
+   "id": 142847,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    142768
+   ],
+   "unclear": [],
+   "hide_refs": [
+    142768
+   ],
+   "title": "Remove transition on position for terminal decorations",
+   "decision": "duplicate",
+   "duplicate_of": 142768,
+   "why": "Same failure as #142768: terminal decorations animate/jump on scroll",
+   "matches": [
+    {
+     "id": 142768,
+     "reason": "terminal decorations animate/jump on scroll",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    142768,
+    134692,
+    134513,
+    140873,
+    140788,
+    123291,
+    133638,
+    138835,
+    140128,
+    121017,
+    115104,
+    45134
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1626,
+    "tokens_out": 260,
+    "seconds": 0.68,
+    "cached": false
+   }
+  },
+  {
+   "id": 212368,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    211621,
+    212048
+   ],
+   "unclear": [],
+   "hide_refs": [
+    211621,
+    212048
+   ],
+   "title": "Enhanced Branch Switching removes focus from Terminal",
+   "decision": "duplicate",
+   "duplicate_of": 212048,
+   "why": "Same failure as #212048: SCM workingSets focus loss when switching branches from terminal",
+   "matches": [
+    {
+     "id": 212048,
+     "reason": "SCM workingSets focus loss when switching branches from terminal",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 211621,
+     "reason": "Branch switch from terminal loses focus after editor state restored",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 160772,
+     "reason": "Focus shifts from terminal after git merge --abort command",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    212048,
+    211621,
+    207089,
+    160772,
+    206590,
+    179981,
+    198278,
+    174814,
+    32149,
+    105491,
+    127648,
+    109538
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1830,
+    "tokens_out": 354,
+    "seconds": 0.82,
+    "cached": false
+   }
+  },
+  {
+   "id": 154463,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    154449
+   ],
+   "unclear": [],
+   "hide_refs": [
+    154449
+   ],
+   "title": "Git amend produces 500 error",
+   "decision": "duplicate",
+   "duplicate_of": 154449,
+   "why": "Same failure as #154449: VS Code commit UI returns Bad status code: 500",
+   "matches": [
+    {
+     "id": 154449,
+     "reason": "VS Code commit UI returns Bad status code: 500",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    154449,
+    150482,
+    153510,
+    150666,
+    150463,
+    153512,
+    144431,
+    130100,
+    152702,
+    142333,
+    153745,
+    153744
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1949,
+    "tokens_out": 334,
+    "seconds": 0.68,
+    "cached": false
+   }
+  },
+  {
+   "id": 195180,
+   "split": "dev",
+   "kind": "duplicate",
+   "expect": "duplicate",
+   "gold": [
+    194835
+   ],
+   "unclear": [],
+   "hide_refs": [
+    194835
+   ],
+   "title": "Quick search should select the term when it's auto filled",
+   "decision": "duplicate",
+   "duplicate_of": 194835,
+   "why": "Same failure as #194835: Quick text search input not highlighting selected text",
+   "matches": [
+    {
+     "id": 194835,
+     "reason": "Quick text search input not highlighting selected text",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 194675,
+     "reason": "Diff editor quick search input empty despite selection",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 116188,
+     "reason": "Ctrl+Shift+F opens search without filling selected text",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    194835,
+    192898,
+    194675,
+    191485,
+    151902,
+    177906,
+    176523,
+    172894,
+    169058,
+    116093,
+    116188,
+    191799
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1680,
+    "tokens_out": 314,
+    "seconds": 0.74,
+    "cached": false
+   }
+  },
+  {
+   "id": 55584,
+   "split": "dev",
+   "kind": "needs_info",
+   "expect": "needs_info",
+   "title": "Find and replace with regular expressions extremely buggy",
+   "decision": "duplicate",
+   "duplicate_of": 49801,
+   "why": "Same failure as #49801: Find/Replace selection ignores regex, replaces whole file",
+   "matches": [
+    {
+     "id": 49801,
+     "reason": "Find/Replace selection ignores regex, replaces whole file",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 44702,
+     "reason": "Regex Find in Selection matches beyond selection",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    49801,
+    44702,
+    50567,
+    45050,
+    55556,
+    53415,
+    50893,
+    53635,
+    27031,
+    40629,
+    54660,
+    38232
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1784,
+    "tokens_out": 388,
+    "seconds": 0.83,
+    "cached": false
+   }
+  },
+  {
+   "id": 125105,
+   "split": "dev",
+   "kind": "needs_info",
+   "expect": "needs_info",
+   "title": "iPad: Corner sashes don't work",
+   "decision": "needs_info",
+   "duplicate_of": null,
+   "why": "Missing: what goes wrong and how to trigger it.",
+   "matches": [
+    {
+     "id": 120937,
+     "reason": "Sash hover feedback missing on iPad touch",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 108828,
+     "reason": "No UI affordance when hovering over sash on iPad",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 116558,
+     "reason": "Inconsistent sash drag feedback in grid layout",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [
+    "What exactly happens when you try to use a corner sash on iPad (e.g., no movement, no visual feedback, error)?",
+    "Which browser and version are you using, and does the problem occur with both Chrome and Safari?",
+    "Can you provide a short video or screenshot showing the corner sash interaction on iPad?"
+   ],
+   "warnings": [],
+   "candidates": [
+    124345,
+    120937,
+    122035,
+    120939,
+    121201,
+    120828,
+    121393,
+    108828,
+    121195,
+    122048,
+    117398,
+    116558
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1545,
+    "tokens_out": 475,
+    "seconds": 0.98,
+    "cached": false
+   }
+  },
+  {
+   "id": 198581,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "[themes] Auto detect color scheme not working automatically",
+   "decision": "needs_info",
+   "duplicate_of": null,
+   "why": "Missing: what goes wrong and how to trigger it.",
+   "matches": [],
+   "questions": [
+    "Can you describe the exact steps you took to enable auto detect color scheme?",
+    "What operating system and VS Code version are you using?",
+    "Does the setting work after restarting VS Code or only after certain actions?"
+   ],
+   "warnings": [],
+   "candidates": [
+    168391,
+    126823,
+    184602,
+    197776,
+    197838,
+    107669,
+    105239,
+    162198,
+    154357,
+    197818,
+    105102,
+    143898
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1600,
+    "tokens_out": 265,
+    "seconds": 0.54,
+    "cached": false
+   }
+  },
+  {
+   "id": 134212,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "Scrolling notebook on initial load can be a bit bouncy",
+   "decision": "duplicate",
+   "duplicate_of": 129534,
+   "why": "Same failure as #129534: Notebook scroll bar jumpiness on initial view size",
+   "matches": [
+    {
+     "id": 129534,
+     "reason": "Notebook scroll bar jumpiness on initial view size",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    129534,
+    127990,
+    134142,
+    133929,
+    119205,
+    131946,
+    122582,
+    119767,
+    126212,
+    132143,
+    119599,
+    109680
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1575,
+    "tokens_out": 375,
+    "seconds": 0.74,
+    "cached": false
+   }
+  },
+  {
+   "id": 78404,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "Settings lose focus while editing",
+   "decision": "duplicate",
+   "duplicate_of": 67700,
+   "why": "Same failure as #67700: Settings UI loses focus after search completes",
+   "matches": [
+    {
+     "id": 67700,
+     "reason": "Settings UI loses focus after search completes",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 56847,
+     "reason": "Layout refresh while a control is focused loses focus",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 50456,
+     "reason": "Textboxes in new settings GUI lose focus after first keypress",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 57640,
+     "reason": "Settings search input steals focus aggressively",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 55712,
+     "reason": "Link in settings description gains focus after value change",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 53124,
+     "reason": "Settings editor does not regain focus when clicking empty space",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    78243,
+    67700,
+    56847,
+    50643,
+    70022,
+    50456,
+    57640,
+    55712,
+    78128,
+    57284,
+    57355,
+    53124
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1545,
+    "tokens_out": 650,
+    "seconds": 1.08,
+    "cached": false
+   }
+  },
+  {
+   "id": 67212,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "Grid: panel maximize toggle is broken and behaves different",
+   "decision": "duplicate",
+   "duplicate_of": 37006,
+   "why": "Same failure as #37006: Panel toggle command fails to maximize panel",
+   "matches": [
+    {
+     "id": 37006,
+     "reason": "Panel toggle command fails to maximize panel",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    67062,
+    67019,
+    67209,
+    67075,
+    67020,
+    67063,
+    37006,
+    51150,
+    37384,
+    67210,
+    37381,
+    27812
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1432,
+    "tokens_out": 256,
+    "seconds": 0.59,
+    "cached": false
+   }
+  },
+  {
+   "id": 143826,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "dropdown button sometimes doesn't respond after being toggled",
+   "decision": "duplicate",
+   "duplicate_of": 95982,
+   "why": "Same failure as #95982: Debug dropdown fails to open at all",
+   "matches": [
+    {
+     "id": 129520,
+     "reason": "Run/Debug dropdown not opening via arrow keys vs button unresponsive",
+     "same_place": false,
+     "same_failure": false,
+     "verdict": "different"
+    },
+    {
+     "id": 104411,
+     "reason": "Custom dropdown becomes unresponsive after focus",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 95982,
+     "reason": "Debug dropdown fails to open at all",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    142960,
+    129520,
+    143782,
+    143667,
+    122522,
+    104411,
+    130702,
+    121898,
+    95982,
+    113675,
+    125227,
+    117260
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1518,
+    "tokens_out": 726,
+    "seconds": 1.23,
+    "cached": false
+   }
+  },
+  {
+   "id": 119529,
+   "split": "dev",
+   "kind": "stripped",
+   "expect": "needs_info",
+   "title": "Delayed extension activation in insiders",
+   "decision": "duplicate",
+   "duplicate_of": 101562,
+   "why": "Same failure as #101562: Extension activation differs between insiders and stable",
+   "matches": [
+    {
+     "id": 101562,
+     "reason": "Extension activation differs between insiders and stable",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 107434,
+     "reason": "Activation deadlock vs delayed activation issue",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 111913,
+     "reason": "Insiders cause extensions to fail loading on activation",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    101562,
+    107434,
+    119011,
+    111913,
+    83167,
+    102082,
+    98726,
+    59212,
+    55340,
+    88617,
+    97113,
+    116523
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1921,
+    "tokens_out": 565,
+    "seconds": 1.09,
+    "cached": false
+   }
+  },
+  {
+   "id": 100633,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Changing file case is not reflected in breadcrumbs",
+   "decision": "duplicate",
+   "duplicate_of": 72875,
+   "why": "Same failure as #72875: Breadcrumbs fail to update on case\u2011only rename",
+   "matches": [
+    {
+     "id": 100436,
+     "reason": "Editor view not reflecting case rename; issue affects breadcrumbs instead",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 72875,
+     "reason": "Breadcrumbs fail to update on case\u2011only rename",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    100436,
+    72875,
+    99041,
+    98864,
+    75904,
+    56540,
+    79005,
+    64649,
+    67112,
+    67111,
+    75038,
+    54094
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1580,
+    "tokens_out": 552,
+    "seconds": 1.06,
+    "cached": false
+   }
+  },
+  {
+   "id": 69840,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "vscode.workspace.findFiles() no longer honors the exclude pattern",
+   "decision": "duplicate",
+   "duplicate_of": 68056,
+   "why": "Same failure as #68056: findFiles ignores search.exclude pattern, same API behavior",
+   "matches": [
+    {
+     "id": 68056,
+     "reason": "findFiles ignores search.exclude pattern, same API behavior",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 54256,
+     "reason": "findFiles returns wrong count when searchRipgrep enabled, same API",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    },
+    {
+     "id": 52651,
+     "reason": "findFiles exclude glob base ignored, same API usage",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    54256,
+    68056,
+    52651,
+    59138,
+    57356,
+    37806,
+    67990,
+    66942,
+    68125,
+    42633,
+    68966,
+    33359
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1983,
+    "tokens_out": 533,
+    "seconds": 1.11,
+    "cached": false
+   }
+  },
+  {
+   "id": 187155,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Ctrl+# not being detected",
+   "decision": "duplicate",
+   "duplicate_of": 186570,
+   "why": "Same failure as #186570: KeybindingService ignores Ctrl+key combos, similar detection issue",
+   "matches": [
+    {
+     "id": 186570,
+     "reason": "KeybindingService ignores Ctrl+key combos, similar detection issue",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [
+    "The model quoted an error that is not in the issue. Ignored."
+   ],
+   "candidates": [
+    186570,
+    184848,
+    182249,
+    178550,
+    177445,
+    180862,
+    183909,
+    178045,
+    179724,
+    176534,
+    160604,
+    182200
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2598,
+    "tokens_out": 486,
+    "seconds": 1.01,
+    "cached": false
+   }
+  },
+  {
+   "id": 94069,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Not able to update PATH on windows using EnvironmentVariableCollection",
+   "decision": "ready",
+   "duplicate_of": null,
+   "why": "Says what goes wrong and how to see it.",
+   "matches": [
+    {
+     "id": 94066,
+     "reason": "EnvironmentVariableCollection usage; failure differs (no effect vs no update)",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    94066,
+    32787,
+    74606,
+    55144,
+    87583,
+    91911,
+    88008,
+    51387,
+    44060,
+    70323,
+    14529,
+    92799
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1976,
+    "tokens_out": 327,
+    "seconds": 0.77,
+    "cached": false
+   }
+  },
+  {
+   "id": 192119,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "UAF in gin_helper::CallbackHolderBase::SecondWeakCallback (integration test crash)",
+   "decision": "duplicate",
+   "duplicate_of": 184298,
+   "why": "Same failure as #184298: Crash at startup, native crash similar to integration test",
+   "matches": [
+    {
+     "id": 157765,
+     "reason": "Crash after macOS restart, native crash similar type",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 181575,
+     "reason": "VS Code crashes after prolonged use, native crash",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 181533,
+     "reason": "Segfault on Wayland, native crash in VS Code",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    },
+    {
+     "id": 184298,
+     "reason": "Crash at startup, native crash similar to integration test",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 179836,
+     "reason": "Crash when dragging file on Wayland, native crash",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    190854,
+    164464,
+    157765,
+    181575,
+    181533,
+    184298,
+    141280,
+    181503,
+    167512,
+    181634,
+    179836,
+    169299
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1607,
+    "tokens_out": 664,
+    "seconds": 1.13,
+    "cached": false
+   }
+  },
+  {
+   "id": 84425,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Invalid Grid State when using setEditorLayout with groups of unequal length",
+   "decision": "duplicate",
+   "duplicate_of": 80614,
+   "why": "Same failure as #80614: Editor layout grid error \u2013 same invalid grid element message",
+   "matches": [
+    {
+     "id": 80614,
+     "reason": "Editor layout grid error \u2013 same invalid grid element message",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    79897,
+    79985,
+    50674,
+    77901,
+    59752,
+    82018,
+    50731,
+    80930,
+    70083,
+    57565,
+    50675,
+    80614
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2150,
+    "tokens_out": 312,
+    "seconds": 0.63,
+    "cached": false
+   }
+  },
+  {
+   "id": 44744,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "if 'nvs' was installed but never used, 'NVS_HOME' doesn't exist",
+   "decision": "duplicate",
+   "duplicate_of": 44640,
+   "why": "Same failure as #44640: runtimeVersion ignored on Windows with NVS installed",
+   "matches": [
+    {
+     "id": 44640,
+     "reason": "runtimeVersion ignored on Windows with NVS installed",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 44605,
+     "reason": "error message missing NVS mention",
+     "same_place": true,
+     "same_failure": false,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    44640,
+    42668,
+    42664,
+    44605,
+    42663,
+    44513,
+    39661,
+    32130,
+    43590,
+    27724,
+    38604,
+    24961
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1677,
+    "tokens_out": 468,
+    "seconds": 0.99,
+    "cached": false
+   }
+  },
+  {
+   "id": 210837,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Extension updating issue",
+   "decision": "duplicate",
+   "duplicate_of": 208210,
+   "why": "Same failure as #208210: Extension update UI shows Restart button, errors on click",
+   "matches": [
+    {
+     "id": 208210,
+     "reason": "Extension update UI shows Restart button, errors on click",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 167408,
+     "reason": "Automatic extension update fails with UnknownError",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    207618,
+    210295,
+    208210,
+    203457,
+    167408,
+    173684,
+    168560,
+    203639,
+    165806,
+    196794,
+    203335,
+    185733
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2254,
+    "tokens_out": 332,
+    "seconds": 0.63,
+    "cached": false
+   }
+  },
+  {
+   "id": 68616,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "Debug points getting hit but no visual indication when debugging nodejs (mocha tests)",
+   "decision": "duplicate",
+   "duplicate_of": 58716,
+   "why": "Same failure as #58716: Node debugging breakpoints appear gray/not highlighted",
+   "matches": [
+    {
+     "id": 58716,
+     "reason": "Node debugging breakpoints appear gray/not highlighted",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    58716,
+    68136,
+    36235,
+    65119,
+    12128,
+    43648,
+    61517,
+    28007,
+    67026,
+    14395,
+    14426,
+    46913
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 2007,
+    "tokens_out": 302,
+    "seconds": 0.71,
+    "cached": false
+   }
+  },
+  {
+   "id": 53941,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "New installer breaks Windows env:PATH",
+   "decision": "duplicate",
+   "duplicate_of": 53438,
+   "why": "Same failure as #53438: Installer modifies PATH incorrectly; both report broken PATH integration.",
+   "matches": [
+    {
+     "id": 53438,
+     "reason": "Installer modifies PATH incorrectly; both report broken PATH integration.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    53438,
+    50302,
+    47848,
+    51387,
+    46123,
+    32787,
+    39895,
+    44060,
+    40316,
+    33785,
+    49196,
+    32130
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1893,
+    "tokens_out": 303,
+    "seconds": 0.64,
+    "cached": false
+   }
+  },
+  {
+   "id": 85550,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "\"Continue\" action button in CALL STACK doesn't work",
+   "decision": "duplicate",
+   "duplicate_of": 128149,
+   "why": "Same failure as #128149: Call Stack view \u2013 Continue button fails to resume execution.",
+   "matches": [
+    {
+     "id": 128149,
+     "reason": "Call Stack view \u2013 Continue button fails to resume execution.",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 81373,
+     "reason": "Debugging \u2013 Continue command (F5) stopped working.",
+     "same_place": false,
+     "same_failure": true,
+     "verdict": "related"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    81373,
+    128149,
+    71092,
+    84741,
+    61129,
+    62468,
+    72195,
+    71198,
+    40090,
+    73090,
+    81406,
+    83705
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1834,
+    "tokens_out": 306,
+    "seconds": 0.73,
+    "cached": false
+   }
+  },
+  {
+   "id": 194618,
+   "split": "dev",
+   "kind": "ready",
+   "expect": "ready",
+   "title": "vscode.tasks.executeTask error Unexpected: Task does not exist after task.terminate()",
+   "decision": "duplicate",
+   "duplicate_of": 191949,
+   "why": "Same failure as #191949: Task execution in multi\u2011root workspace considered already running",
+   "matches": [
+    {
+     "id": 191949,
+     "reason": "Task execution in multi\u2011root workspace considered already running",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 189504,
+     "reason": "Race condition between task auto\u2011run and reconnection in multi\u2011folder workspace",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    189138,
+    179684,
+    194449,
+    160013,
+    191949,
+    180088,
+    98080,
+    189504,
+    157041,
+    173842,
+    101884,
+    194338
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1981,
+    "tokens_out": 491,
+    "seconds": 1.04,
+    "cached": false
+   }
+  },
+  {
+   "id": 93493,
+   "split": "dev",
+   "kind": "not_a_bug_report",
+   "expect": "not_a_bug",
+   "title": "SCM: opening a file via keyboard should pass focus to the editor",
+   "decision": "duplicate",
+   "duplicate_of": 90893,
+   "why": "Same failure as #90893: SCM view focus moves away when pressing keys",
+   "matches": [
+    {
+     "id": 90893,
+     "reason": "SCM view focus moves away when pressing keys",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 70228,
+     "reason": "SCM view opening fails to focus repository list",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    },
+    {
+     "id": 74268,
+     "reason": "SCM binary diff loses focus after opening",
+     "same_place": true,
+     "same_failure": true,
+     "verdict": "same"
+    }
+   ],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    89324,
+    90234,
+    89459,
+    92261,
+    90893,
+    78474,
+    70228,
+    92237,
+    88707,
+    53419,
+    74268,
+    87524
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1702,
+    "tokens_out": 553,
+    "seconds": 1.03,
+    "cached": false
+   }
+  },
+  {
+   "id": 90919,
+   "split": "dev",
+   "kind": "not_a_bug_report",
+   "expect": "not_a_bug",
+   "title": "Codicon aliases",
+   "decision": "not_a_bug",
+   "duplicate_of": null,
+   "why": "Reads as a request, question or task, not a bug report.",
+   "matches": [],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    89574,
+    85157,
+    86299,
+    82490,
+    85007,
+    89480,
+    78149,
+    80677,
+    90486,
+    90890,
+    18903,
+    68558
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1646,
+    "tokens_out": 192,
+    "seconds": 0.52,
+    "cached": false
+   }
+  },
+  {
+   "id": 80881,
+   "split": "dev",
+   "kind": "not_a_bug_report",
+   "expect": "not_a_bug",
+   "title": "Autosave file after resolve merge conflicts",
+   "decision": "not_a_bug",
+   "duplicate_of": null,
+   "why": "Reads as a request, question or task, not a bug report.",
+   "matches": [],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    72573,
+    77828,
+    79125,
+    34175,
+    60149,
+    75098,
+    33983,
+    44106,
+    71532,
+    67946,
+    60002,
+    79239
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1908,
+    "tokens_out": 316,
+    "seconds": 1.05,
+    "cached": false
+   }
+  },
+  {
+   "id": 161593,
+   "split": "dev",
+   "kind": "not_a_bug_report",
+   "expect": "not_a_bug",
+   "title": "Change terminal quick fix exit code checking to simple fail and success",
+   "decision": "not_a_bug",
+   "duplicate_of": null,
+   "why": "Reads as a request, question or task, not a bug report.",
+   "matches": [],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    160836,
+    160740,
+    152141,
+    133149,
+    143766,
+    159544,
+    154421,
+    158914,
+    135438,
+    99905,
+    153565,
+    159114
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1715,
+    "tokens_out": 204,
+    "seconds": 0.62,
+    "cached": false
+   }
+  },
+  {
+   "id": 159182,
+   "split": "dev",
+   "kind": "not_a_bug_report",
+   "expect": "not_a_bug",
+   "title": "Use the product name in the zsh shell integration temp folder name",
+   "decision": "not_a_bug",
+   "duplicate_of": null,
+   "why": "Reads as a request, question or task, not a bug report.",
+   "matches": [],
+   "questions": [],
+   "warnings": [],
+   "candidates": [
+    157128,
+    153454,
+    148366,
+    148312,
+    157546,
+    157611,
+    141620,
+    144141,
+    147780,
+    155529,
+    145587,
+    143389
+   ],
+   "usage": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "tokens_in": 1688,
+    "tokens_out": 233,
+    "seconds": 0.48,
+    "cached": false
+   }
+  }
+ ]
+}
