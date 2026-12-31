@@ -1,0 +1,68 @@
+"""Offline duplicate-retrieval eval. No LLM. `python -m evals.retrieval dev`"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+
+import numpy as np
+
+from evals.common import ROOT, doc_text, load_corpus, vectors
+from evals.metrics import bootstrap_ci, hit, mean, ndcg, paired_ci, rr
+from firstpass.embed import Embedder
+from firstpass.index import HybridIndex, SearchConfig
+from firstpass.text import mask_refs
+
+RUNS = {
+    "bm25, raw body": ("raw", SearchConfig(dense=False)),
+    "bm25, cleaned": ("full", SearchConfig(dense=False)),
+    "bm25, cleaned, title x2": ("full", SearchConfig(dense=False, title_weight=2)),
+    "dense, title only": ("title", SearchConfig(sparse=False)),
+    "dense, raw body": ("raw", SearchConfig(sparse=False)),
+    "dense, cleaned": ("full", SearchConfig(sparse=False)),
+    "hybrid, raw body": ("raw", SearchConfig()),
+    "hybrid, cleaned": ("full", SearchConfig()),
+    "hybrid, cleaned, title x2": ("full", SearchConfig(title_weight=2)),
+    "hybrid, cleaned, rrf k=20": ("full", SearchConfig(rrf_k=20)),
+    "hybrid, cleaned, dense x1.5": ("full", SearchConfig(dense_weight=1.5)),
+}
+
+
+def main(split: str = "dev"):
+    issues = load_corpus()
+    qs = json.loads((ROOT / f"data/retrieval_{split}.json").read_text())
+    created = np.array([r["created"] for r in issues.values()])
+    ids, emb = list(issues), Embedder()
+    built, rows, per = {}, {}, {}
+    for name, (kind, cfg) in RUNS.items():
+        if kind not in built:
+            body = "body" if kind == "raw" else "text"
+            built[kind] = HybridIndex(ids, [r["title"] for r in issues.values()],
+                                      [r[body] if kind != "title" else "" for r in issues.values()],
+                                      vectors(issues, kind))
+        ix, res, t = built[kind], [], 0.0
+        for q in qs:
+            r, gold = issues[q["query"]], set(q["gold"])
+            vec = emb([doc_text(r, kind, gold)])[0]
+            body = {"raw": r["body"], "full": r["text"], "title": ""}[kind]
+            s = time.perf_counter()
+            hits = ix.search(mask_refs(r["title"], gold), mask_refs(body, gold), vec, 50, created < r["created"], cfg)
+            t += time.perf_counter() - s
+            ranked = [h[0] for h in hits]
+            res.append({"query": q["query"], "rr": rr(ranked, gold), "ndcg@10": ndcg(ranked, gold),
+                        "hit@1": hit(ranked, gold, 1), "hit@5": hit(ranked, gold, 5), "hit@20": hit(ranked, gold, 20),
+                        "hit@50": hit(ranked, gold, 50)})
+        per[name] = res
+        rows[name] = {m: round(mean(x[m] for x in res), 3) for m in res[0] if m != "query"}
+        rows[name]["mrr_ci95"] = [round(x, 3) for x in bootstrap_ci([x["rr"] for x in res])]
+        rows[name]["search_ms"] = round(1000 * t / len(qs), 1)
+        print(f"{name:32}", rows[name], flush=True)
+    base = [x["rr"] for x in per["bm25, raw body"]]
+    for n in per:
+        rows[n]["mrr_gain_vs_raw_bm25"] = [round(x, 3) for x in paired_ci(base, [x["rr"] for x in per[n]])]
+    (ROOT / f"reports/retrieval_{split}.json").write_text(json.dumps({"n": len(qs), "runs": rows}, indent=1) + "\n")
+    (ROOT / f"data/work/retrieval_{split}_per_query.json").write_text(json.dumps(per))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

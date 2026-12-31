@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: firstpass
+Version: 0.1.0
+Summary: First-pass triage for GitHub issues: finds duplicates, spots missing details, drafts the reply. A maintainer approves everything.
+License: MIT
+Requires-Python: >=3.11
+Requires-Dist: numpy>=1.26
+Requires-Dist: scipy>=1.11
+Requires-Dist: httpx>=0.27
+Requires-Dist: pydantic>=2.6
+Requires-Dist: onnxruntime>=1.17
+Requires-Dist: tokenizers>=0.15
+Provides-Extra: server
+Requires-Dist: fastapi>=0.110; extra == "server"
+Requires-Dist: uvicorn>=0.29; extra == "server"
+Provides-Extra: ocr
+Requires-Dist: rapidocr-onnxruntime>=1.3; extra == "ocr"
+Requires-Dist: pillow>=10; extra == "ocr"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
