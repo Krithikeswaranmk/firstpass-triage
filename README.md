@@ -2,6 +2,8 @@
 
 Firstpass reads each new GitHub issue before a maintainer does. It finds the older report of the same bug, spots missing details and drafts the reply. A maintainer approves it before anything is posted.
 
+**[Try the demo](https://firstpass-triage.onrender.com)** on a real issue. It sleeps when idle, so the first visit can take about a minute.
+
 **Status:** working prototype, tested on real issues from VS Code. Search finds the original among its top 8 results for 74% of held-out duplicates, up from 25% with plain keyword search. Nobody has installed it on a live repository yet.
 
 ## What it does
