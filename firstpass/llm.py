@@ -58,14 +58,17 @@ def default_providers(model: str | None = None) -> list[Provider]:
     """Groq, then Gemini, then Hugging Face Inference Providers. One without a key is skipped.
 
     The defaults are Groq's published base limits. Raise them with GROQ_RPM, GROQ_TPD and so on.
+    FIRSTPASS_PROVIDERS, such as "gemini,groq", changes the order.
     """
     model = model or os.environ.get("FIRSTPASS_MODEL", "openai/gpt-oss-120b")
-    return [
+    known = [
         Provider("groq", model, "GROQ_API_KEY", "https://api.groq.com/openai/v1", _limits("GROQ")),
         Provider("gemini", os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "GEMINI_API_KEY",
                  "https://generativelanguage.googleapis.com/v1beta", _limits("GEMINI")),
         Provider("huggingface", os.environ.get("HF_MODEL", model), "HF_TOKEN", "https://router.huggingface.co/v1", _limits("HF")),
     ]
+    order = [n.strip() for n in os.environ.get("FIRSTPASS_PROVIDERS", "groq,gemini,huggingface").split(",")]
+    return [p for n in order for p in known if p.name == n]
 
 
 @dataclass

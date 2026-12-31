@@ -29,7 +29,7 @@ class GitHub:
         if r.status_code == 404:
             raise LookupError("GitHub has no such public repository or issue.")
         if r.status_code in (403, 429) and r.headers.get("x-ratelimit-remaining") == "0":
-            raise RuntimeError("GitHub's request limit is used up. Try again in an hour.")
+            raise RuntimeError("GitHub's request limit is used up. Please try again later.")
         r.raise_for_status()
         return r.json()
 
@@ -46,6 +46,17 @@ class GitHub:
             kw = {"since": since, "sort": "updated"} if since else {}
             batch = self._get(f"/repos/{repo}/issues", state="all", per_page=100, page=page, **kw)
             out += [shape(r) for r in batch if "pull_request" not in r]
+            if len(batch) < 100 or len(out) >= limit:
+                break
+        return out[:limit]
+
+    def before(self, repo: str, created: str, limit: int) -> list[dict]:
+        """The issues filed just before a moment, newest first. An old issue needs the ones from its own time."""
+        out: list[dict] = []
+        for page in range(1, limit // 100 + 2):
+            q = f"repo:{repo} is:issue created:<{created}"
+            batch = self._get("/search/issues", q=q, sort="created", order="desc", per_page=min(100, limit), page=page)["items"]
+            out += [shape(r) for r in batch]
             if len(batch) < 100 or len(out) >= limit:
                 break
         return out[:limit]

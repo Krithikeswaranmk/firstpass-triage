@@ -1,0 +1,33 @@
+# Runs the three examples against the demo with a real model. Leave the address empty to test the container here, in the
+# 512 MB that the free host gives it. Fill it in to test the live site. Uses up to three model calls.
+name: Demo check
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: Address of the live demo, or empty to test the container
+        required: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the container
+        if: inputs.address == ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          docker build -q -t demo .
+          docker run -d --name demo -m 512m --memory-swap 512m --cpus 0.5 -p 10000:10000 -e PORT=10000 \
+            -e FIRSTPASS_PROVIDERS=gemini,groq -e GEMINI_API_KEY -e GROQ_API_KEY demo
+      - name: Try the examples
+        env:
+          ADDRESS: ${{ inputs.address }}
+        run: python3 deploy/check.py "${ADDRESS:-http://127.0.0.1:10000}"
+      - name: Container log and memory
+        if: always() && inputs.address == ''
+        run: docker stats --no-stream demo; docker logs --tail 40 demo

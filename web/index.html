@@ -14,25 +14,28 @@ button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,
 .verdict{font-size:22px;font-weight:650;margin:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:20px;overflow-wrap:anywhere}
 ul{list-style:none;padding:0;margin:0}li{padding:10px 0;border-top:1px solid var(--line)}li:first-child{border:0}
 .tag{font-size:13px;font-weight:600;color:var(--dim)}.tag.same{color:var(--go)}
-pre{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:6px;padding:12px;margin:0 0 12px}.warn{color:var(--warn);font-size:14px}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:6px;padding:12px;margin:0 0 12px}.ex{background:none;color:var(--go);padding:0;font-weight:400;text-align:left;text-decoration:underline}.warn{color:var(--warn);font-size:14px}
 </style></head><body><main>
 <h1>Firstpass</h1>
 <p>Paste a GitHub issue. Firstpass searches the repository's recent issues for the same bug, checks whether the report has enough to act on, and drafts a reply for the maintainer.</p>
 <form id="f"><input id="u" type="url" required aria-label="GitHub issue link" placeholder="https://github.com/owner/repo/issues/123"><button id="b">Triage it</button></form>
-<p class="dim">Public repositories only. This page never posts to GitHub. <a href="/results">How well it works</a></p>
+<p class="dim">Public repositories only. This page never posts to GitHub. It searches the 200 issues filed just before yours, and it does not read screenshots. <a href="/results">How well it works</a></p>
+<div id="ex"></div>
 <div id="out" aria-live="polite"></div>
 </main><script>
 const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const NAMES={duplicate:"Likely duplicate",needs_info:"Needs more information",ready:"Ready to work on",not_a_bug:"Not a bug report",unsure:"Unsure, needs a person"}
 const link=(href,x)=>{const a=el("a",null,x);if(/^https:\/\/github\.com\//.test(href||""))a.href=href;a.target="_blank";a.rel="noopener";return a}
-$("f").onsubmit=async e=>{e.preventDefault();const out=$("out"),b=$("b");b.disabled=true;out.replaceChildren(el("p","dim","Reading the issue and searching the repository. The first look at a repository can take a minute."))
+$("f").onsubmit=async e=>{e.preventDefault();const out=$("out"),b=$("b");b.disabled=true;out.replaceChildren(el("p","dim","Reading the issue and searching the repository. This can take a minute or two."))
 try{const r=await fetch("/api/triage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url:$("u").value})}),d=await r.json()
 if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:"That link could not be read.");out.replaceChildren(show(d))}
 catch(x){out.replaceChildren(el("p","warn",x.message))}finally{b.disabled=false}}
+fetch("/api/examples").then(r=>r.json()).then(xs=>{if(!xs.length)return;const u=el("ul");for(const x of xs){const li=el("li"),b=el("button","ex",x.title);b.type="button";b.onclick=()=>{$("u").value=x.url;$("f").requestSubmit()};li.append(b);u.append(li)}
+$("ex").append(el("h2",null,"Or try a real VS Code issue"),u,el("p","dim","Issue text from GitBugs, CC BY 4.0."))}).catch(()=>{})
 function show(d){const p=el("div","panel"),t=el("p");t.append(link(d.url,`#${d.issue} ${d.title}`));p.append(t,el("p","verdict",NAMES[d.decision]),el("p",null,d.why))
 if(d.reply){p.append(el("h2",null,"Draft reply"),el("pre",null,d.reply));const c=el("button",null,"Copy reply");c.onclick=()=>navigator.clipboard.writeText(d.reply).then(()=>c.textContent="Copied");p.append(c)}
 if(d.matches.length){p.append(el("h2",null,"Similar issues it compared"));const u=el("ul");for(const m of d.matches){const o=d.older.find(x=>x.id===m.id),li=el("li");if(!o)continue
 li.append(link(o.url,`#${o.id} ${o.title}`),el("br"),el("span","tag "+m.verdict,m.verdict+", "+o.state),el("span","dim"," "+m.reason));u.append(li)}p.append(u)}
 for(const w of d.warnings)p.append(el("p","warn",w))
-const u=d.usage;p.append(el("p","dim",`Searched ${d.searched} issues. ${u.model}, ${u.tokens_in+u.tokens_out} tokens, ${u.seconds}s${u.cached?", from cache":""}.`));return p}
+const u=d.usage;p.append(el("p","dim",`Searched ${d.searched} issues. Answered by ${u.provider}, ${u.model}, ${u.tokens_in+u.tokens_out} tokens, ${u.seconds}s${u.cached?", from cache":""}.`));return p}
 </script></body></html>

@@ -1,0 +1,6 @@
+.git
+.venv
+data
+tests
+.firstpass
+**/__pycache__

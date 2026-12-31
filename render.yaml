@@ -1,0 +1,19 @@
+# The public demo on Render's free plan. Gemini answers first, so visitors leave the Groq quota to the tests.
+services:
+  - type: web
+    name: firstpass-triage
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: FIRSTPASS_PROVIDERS
+        value: gemini,groq
+      - key: GROQ_RPD
+        value: "10"
+      - key: GROQ_TPD
+        value: "25000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
