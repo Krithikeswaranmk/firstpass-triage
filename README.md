@@ -65,7 +65,7 @@ firstpass triage https://github.com/owner/repo/issues/123
 
 To run the demo: `pip install -e ".[server,ocr]" && uvicorn firstpass.server:app`
 
-To put the demo online for free: `render.yaml` sets it up on Render. Render's free plan has 512 MB of memory, so that copy does not read screenshots. It asks Gemini first and keeps Groq for the tests, so its answers come from a different model than the scores above. The `Demo check` workflow tests the container, or a live address, on three real issues.
+To put the demo online for free: `render.yaml` sets it up on Render. Render's free plan has 512 MB of memory, so that copy does not read screenshots. It asks Gemini and keeps Groq for the tests, so its answers come from a different model than the scores above. The `Demo check` workflow tests the container, or a live address, on three real issues.
 
 ## Reproduce the numbers
 

@@ -1,4 +1,5 @@
-# The public demo on Render's free plan. Gemini answers first, so visitors leave the Groq quota to the tests.
+# The public demo on Render's free plan. It uses Gemini, so visitors leave the Groq quota to the tests.
+# To add Groq as a fallback, set GROQ_API_KEY in Render, with GROQ_RPD and GROQ_TPD to cap what visitors can use.
 services:
   - type: web
     name: firstpass-triage
@@ -9,11 +10,5 @@ services:
     envVars:
       - key: FIRSTPASS_PROVIDERS
         value: gemini,groq
-      - key: GROQ_RPD
-        value: "10"
-      - key: GROQ_TPD
-        value: "25000"
       - key: GEMINI_API_KEY
-        sync: false
-      - key: GROQ_API_KEY
         sync: false
