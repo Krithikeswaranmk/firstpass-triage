@@ -22,8 +22,8 @@ The context store is one SQLite file per repository. It re-embeds only issues wh
 
 | Search | MRR | nDCG@10 | In top 8 |
 |---|---|---|---|
-| Bm25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 25% |
-| Bm25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 42% |
+| BM25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 25% |
+| BM25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 42% |
 | Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 54% |
 | Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 45% |
 | Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 55% |
@@ -35,6 +35,8 @@ The largest gain came from measuring the tuning set: half of its duplicates were
 All runs, including the unreviewed labels, are in [reports/](reports). How the labels were checked is in [reports/label_audit.md](reports/label_audit.md).
 
 ### Triage decisions
+
+Without a language model, naming the top search result when it is similar enough finds 7 of 40 held-out duplicates, and 7 of the 28 it names are right. The cut-off was chosen on the tuning cases. That is the score the model has to beat.
 
 The model evaluation is running. Its scores will be added here with the provider and model that produced them.
 
@@ -67,6 +69,7 @@ To run the demo: `pip install -e ".[server,ocr]" && uvicorn firstpass.server:app
 pip install -e ".[dev]"
 bash evals/get_data.sh                     # GitBugs, about 33,000 VS Code issues
 python -m evals.retrieval test reviewed    # search only, no key; the first run embeds the corpus (about 25 minutes)
+python -m evals.baseline                   # duplicates without a model, no key
 python -m evals.triage dev                 # the whole agent; resumes if the daily quota runs out
 ```
 
