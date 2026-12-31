@@ -26,5 +26,18 @@
   "named_right": 7,
   "precision": 0.25,
   "f1": 0.206
+ },
+ "dev_with_accepted_pairs": {
+  "cases": 22,
+  "found": 8,
+  "recall": 0.364,
+  "recall_ci95": [
+   0.182,
+   0.591
+  ],
+  "named": 18,
+  "named_right": 9,
+  "precision": 0.5,
+  "f1": 0.421
  }
 }

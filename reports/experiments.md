@@ -38,4 +38,4 @@ What went wrong, and what version 2 changes:
 | Vague reports passed as ready | "dropdown button sometimes doesn't respond" (#143826, steps removed) | A report counts as complete only if nobody has to guess which control or action is meant |
 | The original was just outside the list | Ranks 9, 11 and 11 | 12 older issues instead of 8, with 160 characters each after the fifth |
 
-Version 2 has not been run yet.
+Version 2 is being tested on the same 47 cases.

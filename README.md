@@ -2,7 +2,7 @@
 
 Firstpass reads each new GitHub issue before a maintainer does. It finds the older report of the same bug, spots missing details and drafts the reply. A maintainer approves it before anything is posted.
 
-**Status:** working prototype. Nobody has installed it on a live repository yet.
+**Status:** working prototype, tested on real issues from VS Code. Search finds the original among its top 8 results for 74% of held-out duplicates, up from 25% with plain keyword search. Nobody has installed it on a live repository yet.
 
 ## What it does
 
@@ -18,17 +18,17 @@ The context store is one SQLite file per repository. It re-embeds only issues wh
 
 ### Search
 
-113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. "In top 12" is how often the original reaches the model at all. Ranges are 95% bootstrap intervals.
+113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. The last two columns say how often the original reaches the model: version 1 read the top 8 matches, version 2 reads the top 12. Ranges are 95% bootstrap intervals.
 
-| Search | MRR | nDCG@10 | In top 12 |
-|---|---|---|---|
-| BM25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 27% |
-| BM25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 47% |
-| Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 57% |
-| Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 48% |
-| Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 60% |
-| Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 63% |
-| Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **78%** |
+| Search | MRR | nDCG@10 | In top 8 | In top 12 |
+|---|---|---|---|---|
+| BM25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 25% | 27% |
+| BM25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 42% | 47% |
+| Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 54% | 57% |
+| Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 45% | 48% |
+| Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 55% | 60% |
+| Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 56% | 63% |
+| Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **74%** | **78%** |
 
 The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 22% of held-out cases the original still misses the top 12, and the model cannot recover those.
 
@@ -38,9 +38,9 @@ All runs, including the unreviewed labels, are in [reports/](reports). How the l
 
 Without a language model, naming the top search result when it is similar enough finds 7 of 40 held-out duplicates, and 7 of the 28 it names are right. The cut-off was chosen on the tuning cases. That is the score the model has to beat.
 
-On the 47 tuning cases, the first version (Groq, `openai/gpt-oss-120b`) found 16 of 22 duplicates, and 18 of the 24 it named were right. Four of those 18 are pairs the dataset does not link; an AI coding agent accepted them after reading both issues in full. Counting only the dataset's links, it is 14 of 22 and 14 of 24. The model costs about $0.0008 per issue at list price and answers in about a second.
+On the 47 tuning cases, the first version (Groq, `openai/gpt-oss-120b`) found 16 of 22 duplicates, and 18 of the 24 it named were right. Four of those 18 are pairs the dataset does not link; an AI coding agent accepted them after reading both issues in full. Counting only the dataset's links, it is 14 of 22 and 14 of 24. Search alone finds 8 of 22 on the same cases, with or without the four extra pairs. The agent caught only 2 of 7 reports with missing details. The model costs about $0.0008 per issue at list price and answers in about a second.
 
-These are tuning scores, so they flatter the agent. The 93 held-out cases have not been run yet. What the mistakes looked like and what changed is in [reports/experiments.md](reports/experiments.md).
+These are tuning scores, so they flatter the agent. Version 2 addresses the mistakes and is being tested on the same cases. The 93 held-out cases have not been run yet. What the mistakes looked like and what changed is in [reports/experiments.md](reports/experiments.md).
 
 ## Design choices
 
