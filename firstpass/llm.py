@@ -180,7 +180,7 @@ class LLM:
         return self.http.post(
             f"{p.url}/chat/completions",
             headers={"Authorization": f"Bearer {p.key}"},
-            json={"model": p.model, "temperature": 0, "reasoning_effort": p.effort, "max_completion_tokens": 3000,
+            json={"model": p.model, "temperature": 0, "reasoning_effort": p.effort, "max_completion_tokens": 2000,
                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                   "response_format": {"type": "json_schema",
                                       "json_schema": {"name": name, "strict": True, "schema": schema}}})

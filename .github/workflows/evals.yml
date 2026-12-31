@@ -28,6 +28,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -e .
+      - name: Check the keys
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m evals.check_keys
       - uses: actions/cache@v4
         with:
           path: |

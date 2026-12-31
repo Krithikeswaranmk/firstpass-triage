@@ -29,6 +29,8 @@ def run(split: str, model: str, tag: str, k: int) -> dict:
     created = np.array([r["created"] for r in issues.values()])
     ix = HybridIndex(ids, [r["title"] for r in issues.values()], [r["text"] for r in issues.values()], vectors(issues, "full"))
     emb, llm = Embedder(), LLM(default_providers(model)[:1], WORK / "llm.sqlite")
+    if not llm.providers:
+        raise SystemExit("GROQ_API_KEY is not set.")
     cases = [c for c in json.loads((ROOT / "data/triage_cases.json").read_text()) if c["split"] == split]
     rows, stopped = [], None
     for n, c in enumerate(cases):
@@ -48,6 +50,9 @@ def run(split: str, model: str, tag: str, k: int) -> dict:
             break
         except LLMError as e:
             rows.append({**c, "decision": "error", "why": str(e)[:200], "candidates": [i for i, _ in hits]})
+            print(f"{n + 1}/{len(cases)} #{c['id']} error: {str(e)[:200]}", flush=True)
+            if len(rows) >= 3 and all(x["decision"] == "error" for x in rows[-3:]):
+                raise SystemExit("Three calls in a row failed, so I stopped. See the errors above.") from e
             continue
         rows.append({**c, "title": title, "decision": t.decision, "duplicate_of": t.duplicate_of, "why": t.why,
                      "matches": t.matches, "questions": t.questions, "warnings": t.warnings, "candidates": t.candidates,
@@ -56,6 +61,7 @@ def run(split: str, model: str, tag: str, k: int) -> dict:
     out = {"split": split, "model": model, "tag": tag, "candidates": k, "cases_total": len(cases), "cases_run": len(rows),
            "stopped": stopped, "scores": score(rows, model), "rows": rows}
     name = f"triage_{split}_{model.split('/')[-1]}_{tag}.json"
+    (ROOT / "reports").mkdir(exist_ok=True)
     (ROOT / "reports" / name).write_text(json.dumps(out, indent=1) + "\n")
     return out
 
