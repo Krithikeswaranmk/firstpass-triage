@@ -86,6 +86,14 @@ def test_store_embeds_once_hides_newer_and_remembers_rejections():
     assert 7 not in [c["id"] for c in s.candidates(issue, 5)]
 
 
+def test_newer_of_two_equal_matches_comes_first():
+    s = Store(embedder=fake_embed)
+    s.upsert([{"id": 1, "title": "blank terminal", "body": "", "created": "2020-01-01T00:00:00Z"},
+              {"id": 2, "title": "blank terminal", "body": "", "created": "2024-01-01T00:00:00Z"}])
+    got = s.candidates({"id": 9, "title": "blank terminal", "body": "", "created": "2024-01-05T00:00:00Z"}, 2)
+    assert [c["id"] for c in got] == [2, 1]
+
+
 def test_empty_store_has_no_candidates():
     assert Store(embedder=fake_embed).candidates(ISSUE, 5) == []
 

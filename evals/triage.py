@@ -15,7 +15,7 @@ from evals.common import ROOT, WORK, doc_text, load_corpus, vectors
 from evals.metrics import bootstrap_ci, mean, prf
 from firstpass.agent import CANDIDATES, judge
 from firstpass.embed import Embedder
-from firstpass.index import HybridIndex
+from firstpass.index import HybridIndex, to_day
 from firstpass.llm import LLM, LLMError, QuotaExhausted, default_providers
 from firstpass.text import clean, mask_refs
 
@@ -27,6 +27,7 @@ def run(split: str, model: str, tag: str, k: int) -> dict:
     issues = load_corpus()
     ids = list(issues)
     created = np.array([r["created"] for r in issues.values()])
+    days = np.array([to_day(r["created"]) for r in issues.values()])
     ix = HybridIndex(ids, [r["title"] for r in issues.values()], [r["text"] for r in issues.values()], vectors(issues, "full"))
     emb, llm = Embedder(), LLM(default_providers(model)[:1], WORK / "llm.sqlite")
     if not llm.providers:
@@ -40,7 +41,7 @@ def run(split: str, model: str, tag: str, k: int) -> dict:
         text = clean(body).text
         vec = emb([doc_text({"title": title, "text": text, "body": body}, "full")])[0]
         # A stripped issue must not find its own full version, and nothing filed later is visible.
-        hits = ix.search(title, text, vec, k, created < r["created"])
+        hits = ix.search(title, text, vec, k, created < r["created"], age_days=to_day(r["created"]) - days)
         cands = [{**{f: issues[i][f] for f in ("id", "title", "text")}, "state": "closed" if issues[i]["closed"] else "open",
                   "reason": issues[i]["resolution"], "closed": issues[i]["closed"]} for i, _ in hits]
         try:

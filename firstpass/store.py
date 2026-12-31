@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .index import HybridIndex
+from .index import HybridIndex, to_day
 from .text import clean
 
 
@@ -68,8 +68,9 @@ class Store:
 
     def index(self) -> HybridIndex:
         if self._index is None:
-            rows = self.db.execute("select id,title,text,vec from issues order by id").fetchall()
+            rows = self.db.execute("select id,title,text,created,vec from issues order by id").fetchall()
             vec = np.array([np.frombuffer(r["vec"], np.float32) for r in rows]) if rows else np.zeros((0, 384), np.float32)
+            self._days = np.array([to_day(r["created"]) if r["created"] else np.nan for r in rows])
             self._index = HybridIndex([r["id"] for r in rows], [r["title"] for r in rows], [r["text"] for r in rows], vec)
         return self._index
 
@@ -85,7 +86,9 @@ class Store:
         blocked = {issue["id"]} | {r["b"] for r in self.db.execute("select b from not_dup where a=?", (issue["id"],))}
         ix = self.index()
         allowed = np.array([int(i) < issue["id"] and int(i) not in blocked for i in ix.ids])
-        hits = ix.search(issue["title"], text, self.embed([issue["title"] + "\n" + text])[0], k, allowed)
+        now = to_day(issue["created"]) if issue.get("created") else np.nan
+        ages = np.nan_to_num(now - self._days)  # unknown dates are not discounted
+        hits = ix.search(issue["title"], text, self.embed([issue["title"] + "\n" + text])[0], k, allowed, age_days=ages)
         return [{**self.get(i), "score": s} for i, s in hits]
 
     def count(self) -> int:

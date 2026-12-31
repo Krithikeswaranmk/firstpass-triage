@@ -22,6 +22,6 @@ const ts=Object.values(d).filter(x=>x.model).sort((a,b)=>(a.split<b.split?1:-1)|
 if(ts.length){o.append(el("h2","The whole agent"),table(["Run","Cases","Duplicates found","Duplicate precision","Needs-info found","Needs-info precision","Median time"],
 ts.map(x=>[`${x.split}, ${x.model.split("/").pop()}, ${x.tag}`,`${x.cases_run} of ${x.cases_total}`,`${x.scores.duplicate.found} of ${x.scores.duplicate.cases}`,`${x.scores.duplicate.named_right} of ${x.scores.duplicate.named}`,`${x.scores.needs_info.tp} of ${x.scores.needs_info.tp+x.scores.needs_info.fn}`,`${x.scores.needs_info.tp} of ${x.scores.needs_info.tp+x.scores.needs_info.fp}`,x.scores.per_issue?x.scores.per_issue.seconds_p50+"s":"n/a"])))}
 for(const x of Object.values(d).filter(x=>x.runs)){o.append(el("h2",`Search only, ${x.split} split, ${x.labels} labels, ${x.queries} queries`),
-table(["Search","MRR (95% interval)","nDCG@10","In top 1","In top 5","In top 20"],Object.entries(x.runs).map(([n,r])=>[n,r.mrr_shown||r.rr.toFixed(3)+ci(r.mrr_ci95),r["ndcg@10"].toFixed(3),pct(r["hit@1"]),pct(r["hit@5"]),pct(r["hit@20"])])))}
+table(["Search","MRR (95% interval)","nDCG@10","In top 1","In top 8","In top 20"],Object.entries(x.runs).map(([n,r])=>[n,r.mrr_shown||r.rr.toFixed(3)+ci(r.mrr_ci95),r["ndcg@10"].toFixed(3),pct(r["hit@1"]),pct(r["hit@8"]),pct(r["hit@20"])])))}
 }).catch(()=>o.append(el("p","Results could not be loaded.")))
 </script></body></html>

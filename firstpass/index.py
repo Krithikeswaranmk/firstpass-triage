@@ -2,11 +2,16 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 
 import numpy as np
 from scipy import sparse
 
 from .text import tokenize
+
+
+def to_day(stamp: str) -> float:
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp() / 86400
 
 
 class BM25:
@@ -41,9 +46,10 @@ class SearchConfig:
     body_weight: float = 1.0
     dense: bool = True
     sparse: bool = True
-    dense_weight: float = 1.0
-    rrf_k: int = 60
-    pool: int = 200
+    dense_weight: float = 1.5
+    rrf_k: int = 20
+    pool: int = 300
+    recency_days: float | None = 30.0  # None turns the age discount off
 
 
 class HybridIndex:
@@ -55,7 +61,7 @@ class HybridIndex:
         self.vec = vectors
 
     def search(self, title: str, body: str, vector: np.ndarray, k: int = 50, allowed: np.ndarray | None = None,
-               cfg: SearchConfig | None = None) -> list[tuple[int, float]]:
+               cfg: SearchConfig | None = None, age_days: np.ndarray | None = None) -> list[tuple[int, float]]:
         cfg = cfg or SearchConfig()
         lists = []
         if cfg.sparse:
@@ -71,5 +77,9 @@ class HybridIndex:
             top = np.argsort(-s, kind="stable")[: cfg.pool]
             top = top[np.isfinite(s[top])]
             fused[top] += w / (cfg.rrf_k + 1 + np.arange(len(top)))
+        if cfg.recency_days and age_days is not None:
+            # People hit the same new bug in the same weeks: in the tuning set the median gap between a report and
+            # its duplicate is 16 days. A slow power-law discount helps those without burying old, close matches.
+            fused /= np.sqrt(1 + np.maximum(age_days, 0) / cfg.recency_days)
         best = np.argsort(-fused, kind="stable")[:k]
         return [(int(self.ids[p]), float(fused[p])) for p in best if fused[p] > 0]

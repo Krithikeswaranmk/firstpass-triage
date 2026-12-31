@@ -10,21 +10,22 @@ import numpy as np
 from evals.common import ROOT, doc_text, load_corpus, vectors
 from evals.metrics import bootstrap_ci, hit, mean, ndcg, paired_ci, rr
 from firstpass.embed import Embedder
-from firstpass.index import HybridIndex, SearchConfig
+from firstpass.index import HybridIndex, SearchConfig, to_day
 from firstpass.text import mask_refs
 
+OLD = {"dense_weight": 1.0, "rrf_k": 60, "pool": 200, "recency_days": None}  # settings before tuning
 RUNS = {
-    "bm25, raw body": ("raw", SearchConfig(dense=False)),
-    "bm25, cleaned": ("full", SearchConfig(dense=False)),
-    "bm25, cleaned, title x2": ("full", SearchConfig(dense=False, title_weight=2)),
-    "dense, title only": ("title", SearchConfig(sparse=False)),
-    "dense, raw body": ("raw", SearchConfig(sparse=False)),
-    "dense, cleaned": ("full", SearchConfig(sparse=False)),
-    "hybrid, raw body": ("raw", SearchConfig()),
-    "hybrid, cleaned": ("full", SearchConfig()),
-    "hybrid, cleaned, title x2": ("full", SearchConfig(title_weight=2)),
-    "hybrid, cleaned, rrf k=20": ("full", SearchConfig(rrf_k=20)),
-    "hybrid, cleaned, dense x1.5": ("full", SearchConfig(dense_weight=1.5)),
+    "bm25, raw body": ("raw", SearchConfig(**OLD, dense=False)),
+    "bm25, cleaned": ("full", SearchConfig(**OLD, dense=False)),
+    "vectors, title only": ("title", SearchConfig(**OLD, sparse=False)),
+    "vectors, raw body": ("raw", SearchConfig(**OLD, sparse=False)),
+    "vectors, cleaned": ("full", SearchConfig(**OLD, sparse=False)),
+    "hybrid, raw body": ("raw", SearchConfig(**OLD)),
+    "hybrid, cleaned": ("full", SearchConfig(**OLD)),
+    "hybrid, cleaned, tuned fusion": ("full", SearchConfig(recency_days=None)),
+    "bm25, cleaned, recency": ("full", SearchConfig(dense=False)),
+    "vectors, cleaned, recency": ("full", SearchConfig(sparse=False)),
+    "hybrid, cleaned, tuned fusion, recency (shipped)": ("full", SearchConfig()),
 }
 
 
@@ -40,6 +41,7 @@ def main(split: str = "dev", labels: str = "reviewed"):
     qs = json.loads((ROOT / f"data/retrieval_{split}.json").read_text())
     qs = [q for q in qs if gold_ids(q, labels)]
     created = np.array([r["created"] for r in issues.values()])
+    days = np.array([to_day(r["created"]) for r in issues.values()])
     ids, emb = list(issues), Embedder()
     built, rows, per = {}, {}, {}
     for name, (kind, cfg) in RUNS.items():
@@ -55,17 +57,17 @@ def main(split: str = "dev", labels: str = "reviewed"):
             vec = emb([doc_text(r, kind, hide)])[0]
             body = {"raw": r["body"], "full": r["text"], "title": ""}[kind]
             s = time.perf_counter()
-            hits = ix.search(mask_refs(r["title"], hide), mask_refs(body, hide), vec, 50, created < r["created"], cfg)
+            hits = ix.search(mask_refs(r["title"], hide), mask_refs(body, hide), vec, 50, created < r["created"], cfg,
+                             to_day(r["created"]) - days)
             t += time.perf_counter() - s
             ranked = [h[0] for h in hits]
             res.append({"query": q["query"], "rr": rr(ranked, gold), "ndcg@10": ndcg(ranked, gold),
-                        "hit@1": hit(ranked, gold, 1), "hit@5": hit(ranked, gold, 5), "hit@20": hit(ranked, gold, 20),
-                        "hit@50": hit(ranked, gold, 50)})
+                        **{f"hit@{k}": hit(ranked, gold, k) for k in (1, 5, 8, 20, 50)}})
         per[name] = res
         rows[name] = {m: round(mean(x[m] for x in res), 3) for m in res[0] if m != "query"}
         rows[name]["mrr_ci95"] = [round(x, 3) for x in bootstrap_ci([x["rr"] for x in res])]
         rows[name]["search_ms"] = round(1000 * t / len(qs), 1)
-        print(f"{name:32}", rows[name], flush=True)
+        print(f"{name:50}", rows[name], flush=True)
     base = [x["rr"] for x in per["bm25, raw body"]]
     for n in per:
         rows[n]["mrr_gain_vs_raw_bm25"] = [round(x, 3) for x in paired_ci(base, [x["rr"] for x in per[n]])]
