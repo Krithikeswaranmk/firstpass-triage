@@ -1,4 +1,4 @@
-"""Offline duplicate-retrieval eval. No LLM. `python -m evals.retrieval dev`"""
+"""Offline duplicate-retrieval eval. No LLM. `python -m evals.retrieval dev reviewed`"""
 from __future__ import annotations
 
 import json
@@ -28,9 +28,17 @@ RUNS = {
 }
 
 
-def main(split: str = "dev"):
+def gold_ids(q: dict, labels: str) -> set[int]:
+    """raw: the dataset's direct labels. reviewed: pairs whose text shows the same bug."""
+    if labels == "raw":
+        return {g["id"] for g in q["gold"] if g["link"] == "direct"}
+    return {g["id"] for g in q["gold"] if g["review"] == "same"}
+
+
+def main(split: str = "dev", labels: str = "reviewed"):
     issues = load_corpus()
     qs = json.loads((ROOT / f"data/retrieval_{split}.json").read_text())
+    qs = [q for q in qs if gold_ids(q, labels)]
     created = np.array([r["created"] for r in issues.values()])
     ids, emb = list(issues), Embedder()
     built, rows, per = {}, {}, {}
@@ -42,11 +50,12 @@ def main(split: str = "dev"):
                                       vectors(issues, kind))
         ix, res, t = built[kind], [], 0.0
         for q in qs:
-            r, gold = issues[q["query"]], set(q["gold"])
-            vec = emb([doc_text(r, kind, gold)])[0]
+            r, gold = issues[q["query"]], gold_ids(q, labels)
+            hide = {g["id"] for g in q["gold"]}
+            vec = emb([doc_text(r, kind, hide)])[0]
             body = {"raw": r["body"], "full": r["text"], "title": ""}[kind]
             s = time.perf_counter()
-            hits = ix.search(mask_refs(r["title"], gold), mask_refs(body, gold), vec, 50, created < r["created"], cfg)
+            hits = ix.search(mask_refs(r["title"], hide), mask_refs(body, hide), vec, 50, created < r["created"], cfg)
             t += time.perf_counter() - s
             ranked = [h[0] for h in hits]
             res.append({"query": q["query"], "rr": rr(ranked, gold), "ndcg@10": ndcg(ranked, gold),
@@ -60,8 +69,9 @@ def main(split: str = "dev"):
     base = [x["rr"] for x in per["bm25, raw body"]]
     for n in per:
         rows[n]["mrr_gain_vs_raw_bm25"] = [round(x, 3) for x in paired_ci(base, [x["rr"] for x in per[n]])]
-    (ROOT / f"reports/retrieval_{split}.json").write_text(json.dumps({"n": len(qs), "runs": rows}, indent=1) + "\n")
-    (ROOT / f"data/work/retrieval_{split}_per_query.json").write_text(json.dumps(per))
+    out = json.dumps({"split": split, "labels": labels, "queries": len(qs), "runs": rows}, indent=1)
+    (ROOT / f"reports/retrieval_{split}_{labels}.json").write_text(out + "\n")
+    (ROOT / f"data/work/retrieval_{split}_{labels}_per_query.json").write_text(json.dumps(per))
 
 
 if __name__ == "__main__":

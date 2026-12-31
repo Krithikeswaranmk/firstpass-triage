@@ -8,3 +8,4 @@ data/work/
 *.sqlite
 .ruff_cache/
 .pytest_cache/
+*.egg-info/

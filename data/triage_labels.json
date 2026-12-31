@@ -1,0 +1,1014 @@
+{
+"reviewer": "Claude (coding agent), from the issue text only",
+"human_checked": 0,
+"issues": [
+{
+"id": 198581,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 189924,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 219984,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 210837,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 66981,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 89422,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 187155,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 177344,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 57049,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 102979,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 159182,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 69840,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 45166,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 120957,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 119761,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 53044,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 57274,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 61310,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 101187,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 134212,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 161593,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 128269,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 121029,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 78404,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 76846,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 100633,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 174480,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 188829,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 104844,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 103207,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 123705,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 55584,
+"split": "dev",
+"label": "needs_info",
+"why": "No pattern, text or steps; only that replace ignored the selection."
+},
+{
+"id": 174967,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 143826,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 138210,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 119529,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 53941,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 78184,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 159221,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 85550,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 46671,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 77250,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 55858,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 54224,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 74622,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 87843,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 191771,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 210129,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 94069,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 98178,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 191074,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 88646,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 68616,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 174033,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 59571,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 44744,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 90919,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 194618,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 83736,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 80881,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 159431,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 84425,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 50563,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 42995,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 179827,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 172262,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 97202,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 93493,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 64090,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 192119,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 180482,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 104901,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 166920,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 198293,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 127819,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 67212,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 177897,
+"split": "dev",
+"label": "not_a_bug_report"
+},
+{
+"id": 92182,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 154637,
+"split": "dev",
+"label": "ready"
+},
+{
+"id": 125105,
+"split": "dev",
+"label": "needs_info",
+"why": "Title only: which sash, what happened, which iPad version?"
+},
+{
+"id": 67609,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 68843,
+"split": "test",
+"label": "needs_info",
+"why": "The error text and proxy setup are not given."
+},
+{
+"id": 119666,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 194809,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 60247,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 191000,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 61341,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 214679,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 161528,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 123967,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 106826,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 81868,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 59395,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 168857,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 49386,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 144211,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 75548,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 125606,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 70354,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 53849,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 59218,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 217907,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 95939,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 41423,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 181566,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 100225,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 186765,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 200189,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 118886,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 130235,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 146890,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 207766,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 209535,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 199355,
+"split": "test",
+"label": "needs_info",
+"why": "Does not say what goes wrong after pressing F7."
+},
+{
+"id": 50102,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 185970,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 68786,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 59523,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 129794,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 155155,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 104400,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 42955,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 52910,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 159370,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 204618,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 58098,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 55666,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 104176,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 88775,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 179219,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 54593,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 184638,
+"split": "test",
+"label": "needs_info",
+"why": "No steps, repo setup or log for 'not working'."
+},
+{
+"id": 215430,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 97294,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 184898,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 48163,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 221396,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 45182,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 75758,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 80837,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 142666,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 141510,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 193606,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 42904,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 67606,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 44798,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 185729,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 204085,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 146032,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 63656,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 99434,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 61499,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 122244,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 92483,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 58164,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 115935,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 56540,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 80535,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 84915,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 76354,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 82359,
+"split": "test",
+"label": "needs_info",
+"why": "No way it is launched, profile or log to explain extensions starting disabled."
+},
+{
+"id": 56304,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 97398,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 61362,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 154412,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 116335,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 64450,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 180744,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 54088,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 128109,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 137227,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 41774,
+"split": "test",
+"label": "needs_info",
+"why": "Reporter says there are no reliable steps."
+},
+{
+"id": 71639,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 74202,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 176633,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 99293,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 119535,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 55904,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 96514,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 78261,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 110734,
+"split": "test",
+"label": "needs_info",
+"why": "Intermittent, no steps and no Git log."
+},
+{
+"id": 173749,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 96798,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 65451,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 187695,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 199372,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 42126,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 92833,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 51276,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 115886,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 112287,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 201890,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 93947,
+"split": "test",
+"label": "not_a_bug_report"
+},
+{
+"id": 117580,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 131567,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 56674,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 52012,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 160544,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 133195,
+"split": "test",
+"label": "ready"
+},
+{
+"id": 79125,
+"split": "test",
+"label": "ready"
+}
+]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firstpass results</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2321;--dim:#5d6763;--line:#dcdad2;--go:#0b6b53}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--ink:#e8ebe9;--dim:#9ba6a1;--line:#2d3431;--go:#5fc9aa}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:36px 0 6px}a{color:var(--go)}.dim{color:var(--dim);font-size:14px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--dim)}
+</style></head><body><main>
+<p><a href="/">Try it on an issue</a></p>
+<h1>How well Firstpass works</h1>
+<p>Measured on real VS Code bug reports from GitBugs (CC BY 4.0). These tables are read from the files the test scripts write. The labels were reviewed by an AI coding agent from the issue text, not by a person.</p>
+<div id="o"></div>
+</main><script>
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e},o=document.getElementById("o")
+const table=(h,rows)=>{const w=el("div"),t=el("table"),r=el("tr");w.className="wrap";h.forEach(x=>r.append(el("th",x)));t.append(r);rows.forEach(c=>{const r=el("tr");c.forEach(x=>r.append(el("td",x)));t.append(r)});w.append(t);return w}
+const ci=c=>c?` (${c[0].toFixed(2)} to ${c[1].toFixed(2)})`:"",pct=x=>x==null?"n/a":Math.round(100*x)+"%"
+fetch("/api/results").then(r=>r.json()).then(d=>{
+const ts=Object.values(d).filter(x=>x.model).sort((a,b)=>(a.split<b.split?1:-1)||(a.tag<b.tag?-1:1))
+if(ts.length){o.append(el("h2","The whole agent"),table(["Run","Cases","Duplicates found","Duplicate precision","Needs-info found","Needs-info precision","Median time"],
+ts.map(x=>[`${x.split}, ${x.model.split("/").pop()}, ${x.tag}`,`${x.cases_run} of ${x.cases_total}`,`${x.scores.duplicate.found} of ${x.scores.duplicate.cases}`,`${x.scores.duplicate.named_right} of ${x.scores.duplicate.named}`,`${x.scores.needs_info.tp} of ${x.scores.needs_info.tp+x.scores.needs_info.fn}`,`${x.scores.needs_info.tp} of ${x.scores.needs_info.tp+x.scores.needs_info.fp}`,x.scores.per_issue?x.scores.per_issue.seconds_p50+"s":"n/a"])))}
+for(const x of Object.values(d).filter(x=>x.runs)){o.append(el("h2",`Search only, ${x.split} split, ${x.labels} labels, ${x.queries} queries`),
+table(["Search","MRR (95% interval)","nDCG@10","In top 1","In top 5","In top 20"],Object.entries(x.runs).map(([n,r])=>[n,r.mrr_shown||r.rr.toFixed(3)+ci(r.mrr_ci95),r["ndcg@10"].toFixed(3),pct(r["hit@1"]),pct(r["hit@5"]),pct(r["hit@20"])])))}
+}).catch(()=>o.append(el("p","Results could not be loaded.")))
+</script></body></html>

@@ -1,0 +1,57 @@
+# Runs the agent on labelled issues with a real model. Started by hand, because the free Groq plan allows 100 requests a day.
+# If the quota runs out, start it again the next day: finished cases come from the cache.
+name: Evals
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        type: choice
+        options: [dev, test]
+        default: dev
+      model:
+        type: choice
+        options: [openai/gpt-oss-120b, openai/gpt-oss-20b]
+        default: openai/gpt-oss-120b
+      tag:
+        description: Name for this version of the agent, such as v1
+        default: v1
+permissions:
+  contents: write
+concurrency: evals
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e .
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/work
+            ~/.cache/firstpass
+          key: evals-${{ github.run_id }}
+          restore-keys: evals-
+      - name: Get GitBugs and build the corpus
+        run: |
+          if [ ! -f data/work/corpus.jsonl ]; then
+            git clone -q --depth 1 https://github.com/av9ash/gitbugs "$RUNNER_TEMP/gitbugs"
+            unzip -q "$RUNNER_TEMP/gitbugs/ms_vscode_bugs/vscode_bugs.csv.zip" -d "$RUNNER_TEMP/csv"
+            python evals/build_corpus.py "$RUNNER_TEMP/csv/vscode_bugs.csv" "$RUNNER_TEMP/gitbugs/ms_vscode_bugs/vscode_bugs-combined.csv" --corpus-only
+          fi
+      - name: Run
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SPLIT: ${{ inputs.split }}
+          MODEL: ${{ inputs.model }}
+          TAG: ${{ inputs.tag }}
+        run: python -m evals.triage "$SPLIT" --model "$MODEL" --tag "$TAG"
+      - name: Save the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || (git commit -qm "Eval report from run ${{ github.run_id }}" && git pull -q --rebase && git push -q)

@@ -1,0 +1,52 @@
+# Copy to .github/workflows/firstpass.yml in your repository.
+# 1. Add the secret GROQ_API_KEY.
+# 2. Create an environment called "firstpass" and add yourself as a required reviewer. That is the approve button.
+name: Firstpass
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number
+        required: true
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: read
+      contents: read
+    outputs:
+      has_reply: ${{ steps.fp.outputs.has_reply }}
+    steps:
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .firstpass
+            ~/.cache/firstpass
+          key: firstpass-${{ github.run_id }}
+          restore-keys: firstpass-
+      - id: fp
+        uses: Krithikeswaranmk/firstpass@main
+        with:
+          groq-api-key: ${{ secrets.GROQ_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: draft
+          path: firstpass-draft.json
+
+  post:
+    needs: draft
+    if: needs.draft.outputs.has_reply == 'true'
+    runs-on: ubuntu-latest
+    environment: firstpass # waits here for a maintainer
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: draft
+      - uses: Krithikeswaranmk/firstpass@main
+        with:
+          command: post

@@ -1,0 +1,39 @@
+name: Firstpass
+description: Drafts a first reply to new issues. A maintainer approves before anything is posted.
+inputs:
+  command:
+    description: "action (draft) or post (send an approved draft)"
+    default: action
+  groq-api-key:
+    description: Groq API key. Only needed for drafting.
+    required: false
+  gemini-api-key:
+    description: Optional. Used when Groq is out of quota.
+    required: false
+  hf-token:
+    description: Optional. Used when both are out of quota. Needs paid Hugging Face credits.
+    required: false
+  github-token:
+    description: "issues: read to draft, issues: write to post"
+    default: ${{ github.token }}
+outputs:
+  has_reply:
+    description: "true when there is a draft to approve"
+    value: ${{ steps.run.outputs.has_reply }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install -q "${{ github.action_path }}[ocr]"
+    - id: run
+      shell: bash
+      env:
+        COMMAND: ${{ inputs.command }}
+        GROQ_API_KEY: ${{ inputs.groq-api-key }}
+        GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
+        HF_TOKEN: ${{ inputs.hf-token }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: firstpass "$COMMAND"
