@@ -12,9 +12,9 @@ from .llm import LLM
 from .store import Store
 from .text import clean
 
-CANDIDATES = 8
+CANDIDATES = 12
 BODY_CHARS = 2400
-SNIPPET_CHARS = 260
+SNIPPET_CHARS = (420, 160)  # the five best matches, then the rest: most originals rank in the top five
 
 SYSTEM = """You help maintainers of an open-source project with new GitHub issues. You read one new issue and a list of \
 older issues that a search engine thinks are similar. You report what you see. You do not reply to the reporter.
@@ -26,19 +26,22 @@ kind
 - not_a_bug: a feature request, proposal, question, pull request, or an internal cleanup task.
 
 what_happens: true if you can tell what goes wrong. "It doesn't work" alone is false.
-how_to_trigger: true if a maintainer would know what to do to see the problem. Numbered steps are not required: a clear \
-title, a command, a setting plus an action, or a code sample is enough.
+how_to_trigger: true if a maintainer could try it now without guessing which button, file, setting or command is meant, \
+or what to do with it. Numbered steps are not required: one sentence that names the exact control and the action is \
+enough, and so is a code sample. False if it only says that a feature is slow, late, flaky or broken.
 evidence: copy an exact error message, stack-trace line, crash code or source location from the issue, or null if \
 there is none. Copy it character for character.
 questions: if what_happens or how_to_trigger is false, up to 3 short questions that this reporter could answer and that \
 would unblock a maintainer. Be specific to this issue. Otherwise an empty list.
 
-matches: judge every older issue.
-- same: fixing one would fix the other. The same feature fails in the same way.
-- related: same area, but a different failure, or you cannot tell.
-- different: unrelated.
-Sharing a feature name is not enough for "same". For each match give a reason of at most 12 words that names the shared \
-or differing behaviour."""
+matches: judge every older issue. Leave out the ones where both answers are false. For the others give a reason, then two \
+separate answers.
+- reason: at most 12 words. Name the part of the product and the failure, and what differs if something does.
+- same_place: true if both are about the same control, view, command or API. Two different views that show the same kind \
+of thing are not the same place. A general report and a specific one about the same control are.
+- same_failure: true if that thing goes wrong in the same way, even if the reporters use different words or found it by \
+different steps. False if the results differ or are opposite, such as a setting being ignored in one and applied too \
+widely in the other. False if you would have to guess."""
 
 SCHEMA = {
     "type": "object",
@@ -52,9 +55,9 @@ SCHEMA = {
         "evidence": {"type": ["string", "null"]},
         "questions": {"type": "array", "items": {"type": "string"}},
         "matches": {"type": "array", "items": {
-            "type": "object", "additionalProperties": False, "required": ["id", "reason", "verdict"],
+            "type": "object", "additionalProperties": False, "required": ["id", "reason", "same_place", "same_failure"],
             "properties": {"id": {"type": "integer"}, "reason": {"type": "string"},
-                           "verdict": {"type": "string", "enum": ["same", "related", "different"]}}}},
+                           "same_place": {"type": "boolean"}, "same_failure": {"type": "boolean"}}}},
     },
 }
 
@@ -95,8 +98,9 @@ def build_prompt(issue: dict, candidates: list[dict], ocr: str = "") -> str:
     elif c.images or c.has_video:
         parts.append(f"(The issue also has {len(c.images) or 1} screenshot(s) or video(s) you cannot see.)")
     parts.append("</issue>\n")
-    for d in candidates:
-        parts.append(f"<older id={d['id']}>\n{d['title']}\n{_clip(d['text'].replace(chr(10), ' '), SNIPPET_CHARS)}\n</older>")
+    for n, d in enumerate(candidates):
+        size = SNIPPET_CHARS[n >= 5]
+        parts.append(f"<older id={d['id']}>\n{d['title']}\n{_clip(d['text'].replace(chr(10), ' '), size)}\n</older>")
     if not candidates:
         parts.append("There are no similar older issues. Return an empty matches list.")
     return "\n".join(parts)
@@ -108,7 +112,8 @@ def decide(issue: dict, seen: dict, candidates: list[dict]) -> Triage:
     t = Triage(issue["id"], "unsure", "", summary=seen["summary"], candidates=list(known))
     for m in seen["matches"]:
         if m["id"] in known:
-            t.matches.append(m)
+            verdict = {2: "same", 1: "related", 0: "different"}[m["same_place"] + m["same_failure"]]
+            t.matches.append({**m, "verdict": verdict})
         else:
             t.warnings.append(f"The model cited #{m['id']}, which was not in the search results. Ignored.")
 

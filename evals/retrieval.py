@@ -67,7 +67,7 @@ def main(split: str = "dev", labels: str = "reviewed", mode: str = "all"):
             t += time.perf_counter() - s
             ranked = [h[0] for h in hits]
             res.append({"query": q["query"], "rr": rr(ranked, gold), "ndcg@10": ndcg(ranked, gold),
-                        **{f"hit@{k}": hit(ranked, gold, k) for k in (1, 5, 8, 20, 50)}})
+                        **{f"hit@{k}": hit(ranked, gold, k) for k in (1, 5, 8, 12, 20, 50)}})
         per[name] = res
         rows[name] = {m: round(mean(x[m] for x in res), 3) for m in res[0] if m != "query"}
         rows[name]["mrr_ci95"] = [round(x, 3) for x in bootstrap_ci([x["rr"] for x in res])]
@@ -75,7 +75,7 @@ def main(split: str = "dev", labels: str = "reviewed", mode: str = "all"):
         print(f"{name:50}", rows[name], flush=True)
     if mode == "check":  # the regression gate: compare with the saved report instead of replacing it
         saved = json.loads((ROOT / f"reports/retrieval_{split}_{labels}.json").read_text())["runs"][SHIPPED]
-        drop = {m: (saved[m], rows[SHIPPED][m]) for m in ("rr", "hit@8") if rows[SHIPPED][m] < saved[m] - 0.02}
+        drop = {m: (saved[m], rows[SHIPPED][m]) for m in ("rr", "hit@12") if rows[SHIPPED][m] < saved[m] - 0.02}
         if drop:
             raise SystemExit(f"Search got worse (saved, now): {drop}")
         print("No regression against the saved report.")

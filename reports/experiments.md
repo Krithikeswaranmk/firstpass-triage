@@ -19,4 +19,23 @@ Search changes were chosen on the tuning set (126 reviewed duplicates), then run
 
 ## The language model
 
-No model run has finished yet.
+### Version 1, 47 tuning cases, Groq `openai/gpt-oss-120b`
+
+| | Dataset links only | With four accepted pairs |
+|---|---|---|
+| Duplicates found | 14 of 22 | 16 of 22 |
+| Named duplicates that are right | 14 of 24 | 18 of 24 |
+| Reports with missing details caught | 2 of 8 | 2 of 7 |
+
+The ten named duplicates outside the dataset were each read in full by an AI coding agent. Four are the same failure, five are wrong and one cannot be settled. They are listed in `data/found_duplicates.json`. Only pairs the agent named were reviewed this way, so the review can raise the score but not lower it. That is why both columns are shown.
+
+What went wrong, and what version 2 changes:
+
+| Mistake | Example | Change |
+|---|---|---|
+| Same symptom in a different part of the product | A notebook that scrolls jumpily was matched to a debugger view that does (#134212, #129534) | The model answers "same place" and "same failure" separately, and code needs both |
+| Opposite failures treated as one | An exclude setting ignored, and one newly applied (#69840, #68056) | The rule for "same failure" names this case. Older issues show 420 characters for the top five matches instead of 260 |
+| Vague reports passed as ready | "dropdown button sometimes doesn't respond" (#143826, steps removed) | A report counts as complete only if nobody has to guess which control or action is meant |
+| The original was just outside the list | Ranks 9, 11 and 11 | 12 older issues instead of 8, with 160 characters each after the fifth |
+
+Version 2 has not been run yet.

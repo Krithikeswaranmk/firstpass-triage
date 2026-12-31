@@ -8,7 +8,7 @@ Firstpass reads each new GitHub issue before a maintainer does. It finds the old
 
 1. **Cleans the issue.** Templates, system tables and extension lists make unrelated issues look alike, so they are removed. Errors, stack frames and screenshots are kept separately. Text in screenshots is read locally with OCR.
 2. **Searches the repository's history.** Keyword search and vector search are combined, then discounted by age.
-3. **Reads the best eight matches.** One model call judges each match as the same bug, related or different, and says whether the report has enough to act on.
+3. **Reads the best 12 matches.** One model call answers two questions about each match, whether it is the same part of the product and whether it fails the same way, and says whether the report has enough to act on.
 4. **Decides in code.** Fixed rules turn those judgements into duplicate, needs information, ready, not a bug, or unsure. Each decision names its reason.
 5. **Drafts the reply.** The wording is fixed. If the original was closed, the draft asks whether the bug has come back instead of calling it a duplicate.
 
@@ -18,19 +18,19 @@ The context store is one SQLite file per repository. It re-embeds only issues wh
 
 ### Search
 
-113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. "In top 8" is how often the original reaches the model at all. Ranges are 95% bootstrap intervals.
+113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. "In top 12" is how often the original reaches the model at all. Ranges are 95% bootstrap intervals.
 
-| Search | MRR | nDCG@10 | In top 8 |
+| Search | MRR | nDCG@10 | In top 12 |
 |---|---|---|---|
-| BM25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 25% |
-| BM25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 42% |
-| Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 54% |
-| Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 45% |
-| Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 55% |
-| Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 56% |
-| Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **74%** |
+| BM25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 27% |
+| BM25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 47% |
+| Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 57% |
+| Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 48% |
+| Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 60% |
+| Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 63% |
+| Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **78%** |
 
-The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 27% of held-out cases the original still misses the top 8, and the model cannot recover those.
+The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 22% of held-out cases the original still misses the top 12, and the model cannot recover those.
 
 All runs, including the unreviewed labels, are in [reports/](reports). How the labels were checked is in [reports/label_audit.md](reports/label_audit.md).
 
@@ -38,7 +38,9 @@ All runs, including the unreviewed labels, are in [reports/](reports). How the l
 
 Without a language model, naming the top search result when it is similar enough finds 7 of 40 held-out duplicates, and 7 of the 28 it names are right. The cut-off was chosen on the tuning cases. That is the score the model has to beat.
 
-The model evaluation is running. Its scores will be added here with the provider and model that produced them.
+On the 47 tuning cases, the first version (Groq, `openai/gpt-oss-120b`) found 16 of 22 duplicates, and 18 of the 24 it named were right. Four of those 18 are pairs the dataset does not link; an AI coding agent accepted them after reading both issues in full. Counting only the dataset's links, it is 14 of 22 and 14 of 24. The model costs about $0.0008 per issue at list price and answers in about a second.
+
+These are tuning scores, so they flatter the agent. The 93 held-out cases have not been run yet. What the mistakes looked like and what changed is in [reports/experiments.md](reports/experiments.md).
 
 ## Design choices
 

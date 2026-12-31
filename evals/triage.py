@@ -80,7 +80,7 @@ def score(rows: list[dict], model: str) -> dict:
     named = [r for r in ok if r["decision"] == "duplicate"]
     good = [r for r in named if r["duplicate_of"] in r.get("gold", []) or (r["id"], r["duplicate_of"]) in found]
     hits = [float(r["decision"] == "duplicate" and r in good) for r in dup]
-    want = [r for r in ok if r["expect"] == "needs_info"]
+    want = [r for r in ok if r["expect"] == "needs_info" and r not in good]
     said = [r for r in ok if r["decision"] == "needs_info"]
     both = [r for r in want if r["decision"] == "needs_info"]
     other = [r for r in ok if r["expect"] != "duplicate" and not (r["decision"] == "duplicate" and r in good)]
@@ -89,6 +89,7 @@ def score(rows: list[dict], model: str) -> dict:
         "duplicate": {"cases": len(dup), "original_in_candidates": sum(bool(set(r["gold"]) & set(r["candidates"])) for r in dup),
                       "found": int(sum(hits)), "recall": round(mean(hits), 3), "recall_ci95": [round(x, 3) for x in bootstrap_ci(hits)],
                       "named": len(named), "named_right": len(good),
+                      "named_right_in_dataset": sum(r["duplicate_of"] in r.get("gold", []) for r in named),
                       "precision": round(len(good) / len(named), 3) if named else None},
         "needs_info": {k: round(v, 3) for k, v in prf(len(both), len(said) - len(both), len(want) - len(both)).items()},
         "other_decisions_right": f"{sum(right(r) for r in other)}/{len(other)}",
@@ -109,8 +110,15 @@ def main():
     ap.add_argument("--model", default="openai/gpt-oss-120b")
     ap.add_argument("--tag", default="v1")
     ap.add_argument("--candidates", type=int, default=CANDIDATES)
+    ap.add_argument("--rescore", action="store_true", help="score a saved run again, without calling a model")
     a = ap.parse_args()
-    out = run(a.split, a.model, a.tag, a.candidates)
+    if a.rescore:
+        path = ROOT / "reports" / f"triage_{a.split}_{a.model.split('/')[-1]}_{a.tag}.json"
+        out = json.loads(path.read_text())
+        out["scores"] = score(out["rows"], a.model)
+        path.write_text(json.dumps(out, indent=1) + "\n")
+    else:
+        out = run(a.split, a.model, a.tag, a.candidates)
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 
 

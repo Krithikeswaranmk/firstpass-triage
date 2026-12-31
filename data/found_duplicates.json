@@ -1,0 +1,49 @@
+{
+ "note": "Pairs an agent run named that the dataset does not link. Accepted by an AI coding agent after reading both issues in full; not checked by a person.",
+ "same": [
+  [
+   213844,
+   118317
+  ],
+  [
+   197776,
+   197376
+  ],
+  [
+   55584,
+   49801
+  ],
+  [
+   85550,
+   128149
+  ]
+ ],
+ "unclear": [
+  [
+   78404,
+   50456
+  ]
+ ],
+ "different": [
+  [
+   134212,
+   129534
+  ],
+  [
+   67212,
+   37006
+  ],
+  [
+   100633,
+   100436
+  ],
+  [
+   69840,
+   68056
+  ],
+  [
+   44744,
+   44640
+  ]
+ ]
+}
