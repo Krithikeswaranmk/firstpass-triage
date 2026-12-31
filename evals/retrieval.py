@@ -29,6 +29,9 @@ RUNS = {
 }
 
 
+SHIPPED = list(RUNS)[-1]
+
+
 def gold_ids(q: dict, labels: str) -> set[int]:
     """raw: the dataset's direct labels. reviewed: pairs whose text shows the same bug."""
     if labels == "raw":
@@ -36,7 +39,7 @@ def gold_ids(q: dict, labels: str) -> set[int]:
     return {g["id"] for g in q["gold"] if g["review"] == "same"}
 
 
-def main(split: str = "dev", labels: str = "reviewed"):
+def main(split: str = "dev", labels: str = "reviewed", mode: str = "all"):
     issues = load_corpus()
     qs = json.loads((ROOT / f"data/retrieval_{split}.json").read_text())
     qs = [q for q in qs if gold_ids(q, labels)]
@@ -45,6 +48,8 @@ def main(split: str = "dev", labels: str = "reviewed"):
     ids, emb = list(issues), Embedder()
     built, rows, per = {}, {}, {}
     for name, (kind, cfg) in RUNS.items():
+        if mode == "check" and name != SHIPPED:
+            continue
         if kind not in built:
             body = "body" if kind == "raw" else "text"
             built[kind] = HybridIndex(ids, [r["title"] for r in issues.values()],
@@ -68,6 +73,13 @@ def main(split: str = "dev", labels: str = "reviewed"):
         rows[name]["mrr_ci95"] = [round(x, 3) for x in bootstrap_ci([x["rr"] for x in res])]
         rows[name]["search_ms"] = round(1000 * t / len(qs), 1)
         print(f"{name:50}", rows[name], flush=True)
+    if mode == "check":  # the regression gate: compare with the saved report instead of replacing it
+        saved = json.loads((ROOT / f"reports/retrieval_{split}_{labels}.json").read_text())["runs"][SHIPPED]
+        drop = {m: (saved[m], rows[SHIPPED][m]) for m in ("rr", "hit@8") if rows[SHIPPED][m] < saved[m] - 0.02}
+        if drop:
+            raise SystemExit(f"Search got worse (saved, now): {drop}")
+        print("No regression against the saved report.")
+        return
     base = [x["rr"] for x in per["bm25, raw body"]]
     for n in per:
         rows[n]["mrr_gain_vs_raw_bm25"] = [round(x, 3) for x in paired_ci(base, [x["rr"] for x in per[n]])]

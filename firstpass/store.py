@@ -100,6 +100,14 @@ class Store:
             self.db.execute("insert or ignore into not_dup values(?,?)", (issue, draft["duplicate_of"]))
         self.db.commit()
 
+    def reject(self, issue: int) -> dict | None:
+        """The maintainer says the last draft for this issue was wrong. Returns that draft."""
+        r = self.db.execute("select draft from verdicts where issue=? and status='drafted' order by at desc", (issue,)).fetchone()
+        if not r:
+            return None
+        self.record(issue, json.loads(r["draft"]), "rejected")
+        return json.loads(r["draft"])
+
     def approval(self) -> dict:
         rows = self.db.execute("select status, count(*) n from verdicts group by status").fetchall()
         return {r["status"]: r["n"] for r in rows}

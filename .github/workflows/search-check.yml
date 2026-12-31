@@ -1,0 +1,29 @@
+# Fails if a change makes duplicate search worse on the tuning set. No model key needed.
+name: Search check
+on:
+  push:
+    branches: [main]
+    paths: [firstpass/index.py, firstpass/text.py, firstpass/embed.py, evals/retrieval.py]
+  pull_request:
+    paths: [firstpass/index.py, firstpass/text.py, firstpass/embed.py, evals/retrieval.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e .
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/work
+            ~/.cache/firstpass
+          key: search-${{ hashFiles('firstpass/text.py', 'firstpass/embed.py', 'evals/build_corpus.py') }}
+      - run: bash evals/get_data.sh
+      - run: python -m evals.retrieval dev reviewed check

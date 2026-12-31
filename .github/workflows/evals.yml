@@ -41,13 +41,7 @@ jobs:
             ~/.cache/firstpass
           key: evals-${{ github.run_id }}
           restore-keys: evals-
-      - name: Get GitBugs and build the corpus
-        run: |
-          if [ ! -f data/work/corpus.jsonl ]; then
-            git clone -q --depth 1 https://github.com/av9ash/gitbugs "$RUNNER_TEMP/gitbugs"
-            unzip -q "$RUNNER_TEMP/gitbugs/ms_vscode_bugs/vscode_bugs.csv.zip" -d "$RUNNER_TEMP/csv"
-            python evals/build_corpus.py "$RUNNER_TEMP/csv/vscode_bugs.csv" "$RUNNER_TEMP/gitbugs/ms_vscode_bugs/vscode_bugs-combined.csv" --corpus-only
-          fi
+      - run: bash evals/get_data.sh
       - name: Run
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

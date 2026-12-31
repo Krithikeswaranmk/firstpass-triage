@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -26,7 +27,9 @@ def load_corpus() -> dict[int, dict]:
 
 def vectors(issues: dict[int, dict], kind: str) -> np.ndarray:
     """Cached embeddings. kind: title | full (title + cleaned body) | raw (title + untouched body)."""
-    path = WORK / f"vec_{kind}.npy"
+    # The name carries a hash of the code that shapes the text, so editing it can never reuse stale vectors.
+    code = b"".join((ROOT / "firstpass" / f).read_bytes() for f in ("text.py", "embed.py"))
+    path = WORK / f"vec_{kind}_{hashlib.sha1(code).hexdigest()[:8]}.npy"
     if path.exists():
         v = np.load(path)
         if len(v) == len(issues):

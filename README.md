@@ -1,0 +1,84 @@
+# Firstpass
+
+Firstpass reads each new GitHub issue before a maintainer does. It finds the older report of the same bug, spots missing details and drafts the reply. A maintainer approves it before anything is posted.
+
+**Status:** working prototype. Nobody has installed it on a live repository yet.
+
+## What it does
+
+1. **Cleans the issue.** Templates, system tables and extension lists make unrelated issues look alike, so they are removed. Errors, stack frames and screenshots are kept separately. Text in screenshots is read locally with OCR.
+2. **Searches the repository's history.** Keyword search and vector search are combined, then discounted by age.
+3. **Reads the best eight matches.** One model call judges each match as the same bug, related or different, and says whether the report has enough to act on.
+4. **Decides in code.** Fixed rules turn those judgements into duplicate, needs information, ready, not a bug, or unsure. Each decision names its reason.
+5. **Drafts the reply.** The wording is fixed. If the original was closed, the draft asks whether the bug has come back instead of calling it a duplicate.
+
+The context store is one SQLite file per repository. It re-embeds only issues whose text changed, hides pairs a maintainer rejected, and fetches only what changed since the last run.
+
+## Results
+
+### Search
+
+113 held-out VS Code duplicates, each searched against the older issues in a set of about 33,000. MRR rewards ranking the original first. "In top 8" is how often the original reaches the model at all. Ranges are 95% bootstrap intervals.
+
+| Search | MRR | nDCG@10 | In top 8 |
+|---|---|---|---|
+| Bm25, raw body | 0.179 (0.12 to 0.25) | 0.192 | 25% |
+| Bm25, cleaned | 0.289 (0.22 to 0.36) | 0.317 | 42% |
+| Vectors, cleaned | 0.334 (0.27 to 0.41) | 0.374 | 54% |
+| Hybrid, raw body | 0.295 (0.22 to 0.37) | 0.318 | 45% |
+| Hybrid, cleaned | 0.376 (0.30 to 0.45) | 0.404 | 55% |
+| Hybrid, cleaned, tuned fusion | 0.400 (0.33 to 0.48) | 0.431 | 56% |
+| Hybrid, cleaned, tuned fusion, recency (shipped) | **0.535** (0.46 to 0.61) | **0.571** | **74%** |
+
+The largest gain came from measuring the tuning set: half of its duplicates were filed within 16 days of the original. Discounting older issues raised tuning-set MRR from 0.416 to 0.618, and the held-out set confirmed it with a smaller gain, 0.400 to 0.535. In 27% of held-out cases the original still misses the top 8, and the model cannot recover those.
+
+All runs, including the unreviewed labels, are in [reports/](reports). How the labels were checked is in [reports/label_audit.md](reports/label_audit.md).
+
+### Triage decisions
+
+The model evaluation is running. Its scores will be added here with the provider and model that produced them.
+
+## Design choices
+
+- **The model reads, code decides.** Decisions can be tested without a model. A match the search did not return, or a quoted error that is not in the issue, is thrown away with a warning.
+- **One model call per issue.** The free Groq plan allows about 100 requests a day.
+- **Issue text is untrusted.** It is marked as data in the prompt. Links and mentions are removed from the questions, the only model text that reaches a reporter. Drafting runs with read-only access, and posting is a separate job that waits for approval.
+- **One key per provider.** Groq, then Gemini, then Hugging Face. There is no rotation between accounts.
+
+## Use it on your repository
+
+1. Copy [examples/firstpass.yml](examples/firstpass.yml) to `.github/workflows/`.
+2. Add the repository secret `GROQ_API_KEY`. `GEMINI_API_KEY` and `HF_TOKEN` are optional fallbacks.
+3. Create an environment called `firstpass` with yourself as a required reviewer. Its approval button is what posts a draft.
+
+To try one issue locally:
+
+```bash
+pip install -e ".[ocr]"
+export GROQ_API_KEY=...
+firstpass triage https://github.com/owner/repo/issues/123
+```
+
+To run the demo: `pip install -e ".[server,ocr]" && uvicorn firstpass.server:app`
+
+## Reproduce the numbers
+
+```bash
+pip install -e ".[dev]"
+bash evals/get_data.sh                     # GitBugs, about 33,000 VS Code issues
+python -m evals.retrieval test reviewed    # search only, no key; the first run embeds the corpus (about 25 minutes)
+python -m evals.triage dev                 # the whole agent; resumes if the daily quota runs out
+```
+
+`Search check` runs on every change to search and fails if tuning-set scores drop by more than 0.02.
+
+## Limits
+
+- All tests use one project, VS Code. The age discount may need a different setting elsewhere.
+- The labels were reviewed by an AI coding agent from the issue text. No person has checked them yet.
+- Real reports with missing details are rare in this dataset: 8 of 200. Most of the needs-information cases are clear issues with their steps deleted, so they are easier to spot than real ones.
+- The dataset has no images, so OCR has unit tests but no accuracy score.
+
+## Credits
+
+Data: [GitBugs](https://github.com/av9ash/gitbugs) by Avinash Patil, CC BY 4.0 ([paper](https://arxiv.org/abs/2504.09651)). Embeddings: all-MiniLM-L6-v2. Built with Claude Code. Code: MIT.

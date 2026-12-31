@@ -94,6 +94,15 @@ def test_newer_of_two_equal_matches_comes_first():
     assert [c["id"] for c in got] == [2, 1]
 
 
+def test_reject_remembers_the_last_draft():
+    s = Store(embedder=fake_embed)
+    s.upsert([{"id": 7, "title": "blank terminal", "body": ""}])
+    assert s.reject(50) is None
+    s.record(50, {"decision": "duplicate", "duplicate_of": 7}, "drafted")
+    s.reject(50)
+    assert s.candidates({"id": 50, "title": "blank terminal", "body": ""}, 5) == [] and s.approval()["rejected"] == 1
+
+
 def test_empty_store_has_no_candidates():
     assert Store(embedder=fake_embed).candidates(ISSUE, 5) == []
 

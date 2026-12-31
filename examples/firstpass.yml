@@ -10,6 +10,10 @@ on:
       issue:
         description: Issue number
         required: true
+      reject:
+        description: The last draft named the wrong original. Remember that and draft again.
+        type: boolean
+        default: false
 
 jobs:
   draft:

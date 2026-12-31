@@ -76,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         # The issue comes from the event file, not from shell interpolation, so its text cannot run as a command.
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
         n = int((event.get("issue") or {}).get("number") or event["inputs"]["issue"])
+        if str((event.get("inputs") or {}).get("reject")).lower() == "true":
+            Store(args.db).reject(n)  # remembered, so the new draft below will not name the same original
         issue, t, _ = run(repo, n, args.db, args.limit)
         Path(args.out).write_text(json.dumps(t.dict()))
         for var, text in (("GITHUB_STEP_SUMMARY", markdown(issue, t)),
