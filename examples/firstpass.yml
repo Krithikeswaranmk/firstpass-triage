@@ -32,7 +32,7 @@ jobs:
           key: firstpass-${{ github.run_id }}
           restore-keys: firstpass-
       - id: fp
-        uses: Krithikeswaranmk/firstpass@main
+        uses: Krithikeswaranmk/firstpass-triage@main
         with:
           groq-api-key: ${{ secrets.GROQ_API_KEY }}
       - uses: actions/upload-artifact@v4
@@ -51,6 +51,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: draft
-      - uses: Krithikeswaranmk/firstpass@main
+      - uses: Krithikeswaranmk/firstpass-triage@main
         with:
           command: post
